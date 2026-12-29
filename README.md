@@ -9,26 +9,39 @@ Tudo fica no seu computador: sem conta, sem internet, sem banco de dados e sem D
 
 Precisa de Windows 11 ou 10 (64 bits). Não é preciso instalar o .NET nem ser administrador.
 
-1. Baixe `Pontilhado-<versão>-win-x64.zip` na página de [Releases](../../releases/latest) e extraia.
-2. Na pasta extraída, abra o PowerShell e rode:
+Abra o **PowerShell** em qualquer pasta, cole as linhas abaixo e tecle `Enter`:
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\instalar.ps1
-   ```
+```powershell
+$script = "$env:TEMP\instalar-pontilhado.ps1"
+Invoke-WebRequest https://raw.githubusercontent.com/marlonbraga/pontilhado/main/scripts/instalar.ps1 -OutFile $script -UseBasicParsing
+powershell -ExecutionPolicy Bypass -File $script
+```
 
-O Pontilhado abre e passa a aparecer no menu Iniciar. Para atualizar, repita os passos com a versão nova.
+O instalador baixa a versão mais recente, confere o arquivo, abre o Pontilhado e cria o atalho no menu Iniciar.
+**Para atualizar,** rode as mesmas linhas de novo. Suas notas são mantidas.
 
-**Sem instalar:** baixe só o `Pontilhado.exe` e dê dois cliques.
+### Usar sem instalar
 
-> O executável não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador".
-> Clique em **Mais informações → Executar assim mesmo**. Para conferir o arquivo, compare o resultado de
-> `Get-FileHash .\Pontilhado.exe` com o `SHA256SUMS.txt` da Release.
+Baixe o [Pontilhado.exe](https://github.com/marlonbraga/pontilhado/releases/latest/download/Pontilhado.exe) e dê dois cliques.
 
-**Remover:** `powershell -ExecutionPolicy Bypass -File .\desinstalar.ps1`. Suas notas são mantidas; acrescente `-ApagarNotas` para apagá-las também.
+O executável não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador".
+Clique em **Mais informações → Executar assim mesmo**.
+
+> Na página de [Releases](https://github.com/marlonbraga/pontilhado/releases/latest), os arquivos **Source code** contêm só o código-fonte, não o programa.
+
+### Remover
+
+```powershell
+$script = "$env:TEMP\desinstalar-pontilhado.ps1"
+Invoke-WebRequest https://raw.githubusercontent.com/marlonbraga/pontilhado/main/scripts/desinstalar.ps1 -OutFile $script -UseBasicParsing
+powershell -ExecutionPolicy Bypass -File $script
+```
+
+Suas notas são mantidas. Para apagá-las também, acrescente `-ApagarNotas` ao fim da última linha.
 
 ### Instalar a partir do código
 
-Requer o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0).
+Só para quem quer compilar o próprio executável. Requer o [Git](https://git-scm.com/download/win) e o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
 git clone https://github.com/marlonbraga/pontilhado.git
