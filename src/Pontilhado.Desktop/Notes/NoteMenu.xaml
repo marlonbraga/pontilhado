@@ -83,7 +83,7 @@
       </TextBox>
       <Border Style="{StaticResource Separator}" />
       <Button HorizontalContentAlignment="Stretch" Command="{Binding ToggleAlwaysOnTopCommand}" Visibility="{Binding IsInNoteWindow, Converter={StaticResource VisibleWhenTrue}}">
-        <DockPanel Width="198">
+        <DockPanel>
           <Path DockPanel.Dock="Right" VerticalAlignment="Center" Data="M0,4 L3.5,7.5 L10,0" Stroke="{StaticResource Ink}" StrokeThickness="1.6"
                 Visibility="{Binding IsAlwaysOnTop, Converter={StaticResource VisibleWhenTrue}}" />
           <TextBlock Text="Manter no topo" />

@@ -19,7 +19,7 @@ internal sealed class BlockEditor : RichTextBox
 {
     private readonly DocumentView _view;
     private EditorSession _session;
-    private NoteDocument _lastDocument = NoteDocument.Empty;
+    private EditorState _lastRendered = EditorState.Empty;
 
     /// <summary>Verdadeiro enquanto o controle é atualizado a partir do modelo, para ignorar os eventos que isso causa.</summary>
     private bool _isRendering;
@@ -237,15 +237,20 @@ internal sealed class BlockEditor : RichTextBox
 
     private void OnStateChanged(object? sender, EventArgs e)
     {
-        var before = _lastDocument;
+        var before = _lastRendered;
         Render();
-        if (!State.Document.Equals(before))
+        if (!State.Document.Equals(before.Document))
         {
             ContentEdited?.Invoke(this, EventArgs.Empty);
         }
 
         StateUpdated?.Invoke(this, EventArgs.Empty);
-        Dispatcher.BeginInvoke(ScrollCaretIntoView, DispatcherPriority.Loaded);
+
+        // Marcar uma tarefa com o mouse não move o cursor e, portanto, não deve rolar o texto até ele.
+        if (State.Selection != before.Selection)
+        {
+            Dispatcher.BeginInvoke(ScrollCaretIntoView, DispatcherPriority.Loaded);
+        }
     }
 
     private void Render() => RenderWith(() => _view.Render(State.Document));
@@ -265,7 +270,7 @@ internal sealed class BlockEditor : RichTextBox
             _isRendering = false;
         }
 
-        _lastDocument = State.Document;
+        _lastRendered = State;
     }
 
     private TextSelection ReadSelection()

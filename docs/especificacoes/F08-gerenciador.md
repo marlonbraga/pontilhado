@@ -16,3 +16,4 @@ Como usuário, quero ver todos os meus post-its em um só lugar, inclusive os es
 | F08-08 | Mudanças feitas nos post-its aparecem no gerenciador sem precisar reabri-lo. |
 | F08-09 | Há mensagens próprias para "nenhum post-it ainda" e "nada encontrado". |
 | F08-10 | Fechar o gerenciador não encerra o aplicativo. |
+| F08-11 | Enquanto está em uso, o gerenciador fica acima dos post-its marcados com "Manter no topo". |

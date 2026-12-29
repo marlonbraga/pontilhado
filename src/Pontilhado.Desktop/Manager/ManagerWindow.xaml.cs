@@ -10,6 +10,10 @@ internal sealed partial class ManagerWindow : Window
         InitializeComponent();
         DataContext = viewModel;
         Loaded += (_, _) => SearchBox.Focus();
+
+        // Post-its ficam acima das janelas comuns; sem isto cobririam o gerenciador (F08-11).
+        Activated += (_, _) => Topmost = true;
+        Deactivated += (_, _) => Topmost = false;
         Closed += (_, _) => viewModel.Dispose();
     }
 

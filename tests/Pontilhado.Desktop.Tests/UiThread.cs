@@ -46,7 +46,8 @@ internal static class UiThread
             });
             ready.SetResult(Dispatcher.CurrentDispatcher);
             Dispatcher.Run();
-        }) { IsBackground = true };
+        })
+        { IsBackground = true };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         return ready.Task.GetAwaiter().GetResult();

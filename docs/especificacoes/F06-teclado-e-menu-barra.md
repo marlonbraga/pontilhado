@@ -17,7 +17,8 @@ Colar um endereço `http(s)` sobre um texto selecionado cria um link. `Ctrl+cliq
 
 ## Tipos de bloco
 
-`Ctrl+Shift+número`, como no Notion para Windows. `Ctrl+Alt+número` também funciona.
+`Ctrl+Shift+número`, como no Notion para Windows. `Ctrl+Alt+número` também funciona e é a alternativa quando o Windows reserva
+`Ctrl+Shift+0` para trocar o idioma do teclado. `AltGr+número` continua digitando `¹`, `²` e `³`.
 
 | Id | Número | Tipo |
 |---|---|---|

@@ -9,6 +9,8 @@
     <NeutralLanguage>pt-BR</NeutralLanguage>
     <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PublishDocumentationFiles>false</PublishDocumentationFiles>
+    <DebugType>embedded</DebugType>
     <Version>1.0.0</Version>
     <Product>Pontilhado</Product>
     <!-- Permite compilar a solução inteira fora do Windows; executar a interface continua exigindo Windows. -->

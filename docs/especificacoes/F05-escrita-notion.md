@@ -54,6 +54,7 @@ A conversão preserva o texto que já existia depois do cursor.
 | Id | Critério |
 |---|---|
 | F05-30 | `Enter` divide o bloco. Listas e tarefas continuam no bloco seguinte (a nova tarefa nasce desmarcada). Depois de título ou citação vem texto comum. |
+| F05-39 | `Enter` em um toggle aberto cria um item dentro dele; em um toggle recolhido, cria outro toggle abaixo. |
 | F05-31 | `Enter` em item vazio de lista reduz um nível de recuo; no nível zero, vira texto. |
 | F05-32 | `Shift+Enter` quebra a linha dentro do mesmo bloco. |
 | F05-33 | `Backspace` no início de um bloco formatado o transforma em texto. Em texto recuado, reduz o recuo. Em texto no nível zero, junta com o bloco anterior. |

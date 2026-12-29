@@ -19,10 +19,15 @@ internal sealed partial class FormattingPopup : Popup
         PlacementTarget = editor;
         editor.KeyIntercepting += OnEditorKey;
 
-        // O clique direito nunca chega ao RichTextBox, que mudaria a seleção (F07-01).
+        // O clique direito nunca chega ao RichTextBox, que desfaria a seleção (F07-01).
         editor.PreviewMouseRightButtonDown += (_, e) =>
         {
             editor.Focus();
+            if (editor.State.Selection.IsEmpty && editor.GetPositionFromPoint(e.GetPosition(editor), snapToText: true) is { } pointer)
+            {
+                editor.CaretPosition = pointer;
+            }
+
             e.Handled = true;
         };
         editor.PreviewMouseRightButtonUp += (_, e) =>

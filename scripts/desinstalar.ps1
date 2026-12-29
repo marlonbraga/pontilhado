@@ -1,0 +1,42 @@
+﻿<#
+.SYNOPSIS
+    Remove o Pontilhado do usuário atual.
+.PARAMETER ApagarNotas
+    Apaga também todas as notas, sem volta. Sem este parâmetro elas são mantidas.
+#>
+[CmdletBinding()]
+param(
+    [switch] $ApagarNotas
+)
+
+$ErrorActionPreference = 'Stop'
+
+$destino = Join-Path $env:LOCALAPPDATA 'Programs\Pontilhado'
+$programa = Join-Path $destino 'Pontilhado.exe'
+$notas = Join-Path $env:APPDATA 'Pontilhado'
+
+$emExecucao = Get-Process -Name 'Pontilhado' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $programa }
+if ($emExecucao) {
+    Start-Sleep -Seconds 1 # tempo para o salvamento automático terminar
+    $emExecucao | Stop-Process
+    $emExecucao | Wait-Process -Timeout 10
+}
+
+Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Pontilhado' -ErrorAction SilentlyContinue
+
+$atalho = Join-Path ([Environment]::GetFolderPath('Programs')) 'Pontilhado.lnk'
+foreach ($caminho in @($atalho, $destino)) {
+    if (Test-Path -LiteralPath $caminho) {
+        Remove-Item -LiteralPath $caminho -Recurse -Force
+    }
+}
+
+if ($ApagarNotas) {
+    if (Test-Path -LiteralPath $notas) {
+        Remove-Item -LiteralPath $notas -Recurse -Force
+    }
+    Write-Host 'Pontilhado e notas removidos.' -ForegroundColor Green
+}
+else {
+    Write-Host "Pontilhado removido. Suas notas continuam em $notas" -ForegroundColor Green
+}

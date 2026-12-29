@@ -18,7 +18,6 @@
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
-    <DebugType>embedded</DebugType>
   </PropertyGroup>
   <ItemGroup>
     <!-- O Windows Forms só é usado para o ícone da bandeja; seus namespaces conflitam com os do WPF. -->

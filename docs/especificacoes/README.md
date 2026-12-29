@@ -30,6 +30,24 @@ que responde aos mesmos atalhos de formatação do Notion. O aplicativo é local
 | [F10](F10-bandeja.md) | Ícone na bandeja e instância única | Complemento: sem ele não há como reabrir post-its escondidos |
 | [F11](F11-instalacao.md) | Instalação e distribuição | Pedido |
 
+## Acompanhamento
+
+Os testes citam o critério que cobrem (procure por `F05-12`, por exemplo).
+
+| Funcionalidade | Código | Testes automatizados | Falta conferir em um Windows 11 real |
+|---|---|---|---|
+| F01 | Pronto | Sim | |
+| F02 | Pronto | Sim, exceto arrastar e redimensionar | Cantos arredondados; arrastar ao topo não maximiza; monitores com escalas diferentes |
+| F03 | Pronto | Sim | |
+| F04 | Pronto | Sim | |
+| F05 | Pronto | Sim | |
+| F06 | Pronto | Sim | `Ctrl+Shift+0`; copiar e colar com outros programas |
+| F07 | Pronto | Parcial | |
+| F08 | Pronto | Sim | |
+| F09 | Pronto | Sim, exceto o fim da sessão do Windows | Desligar o computador logo depois de digitar |
+| F10 | Pronto | Não | Menu da bandeja; iniciar com o Windows |
+| F11 | Pronto | O CI instala, abre e remove o app | Aviso do SmartScreen |
+
 ## Fora do escopo
 
 - Menções com `@` (excluídas no pedido), links entre páginas (`[[`), equações, imagens, tabelas, bancos de dados e comentários.

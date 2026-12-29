@@ -11,7 +11,7 @@ namespace Pontilhado.Desktop.Editor;
 /// </summary>
 internal static class RichClipboard
 {
-    private static (string Text, NoteDocument Document)? _lastCopy;
+    private static (string Text, NoteDocument Document)? LastCopy;
 
     /// <summary>Devolve falso se outro programa estiver bloqueando a área de transferência.</summary>
     public static bool TryCopy(NoteDocument document)
@@ -20,7 +20,7 @@ internal static class RichClipboard
         try
         {
             Clipboard.SetDataObject(new DataObject(DataFormats.UnicodeText, text), copy: true);
-            _lastCopy = (text, document);
+            LastCopy = (text, document);
             return true;
         }
         catch (ExternalException)
@@ -39,7 +39,7 @@ internal static class RichClipboard
             }
 
             var text = Clipboard.GetText();
-            return (text, _lastCopy is { } copy && copy.Text == text ? copy.Document : null);
+            return (text, LastCopy is { } copy && copy.Text == text ? copy.Document : null);
         }
         catch (ExternalException)
         {

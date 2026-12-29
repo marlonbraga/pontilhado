@@ -45,3 +45,6 @@ dotnet_naming_style.pascal.capitalization = pascal_case
 [tests/**.cs]
 # Nomes de teste descrevem o comportamento com sublinhados.
 dotnet_diagnostic.CA1707.severity = none
+
+[*.ps1]
+charset = utf-8-bom

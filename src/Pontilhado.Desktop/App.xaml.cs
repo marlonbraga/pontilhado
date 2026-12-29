@@ -138,18 +138,19 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         // Um defeito em uma ação não deve derrubar o aplicativo com textos ainda não gravados.
-        _saver?.Flush();
+        var isSaved = _saver?.Flush() ?? true;
         var log = Path.Combine(DataDirectory.Root, "erros.log");
         try
         {
             File.AppendAllText(log, $"{DateTimeOffset.Now:O} {e.Exception}\n\n");
         }
-        catch (IOException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             // Sem lugar para registrar, resta avisar.
         }
 
-        ShowError($"Ocorreu um erro inesperado. Suas notas foram salvas.\n\n{e.Exception.Message}\n\nDetalhes em {log}");
+        var status = isSaved ? "Suas notas foram salvas." : "Há notas que ainda não puderam ser salvas.";
+        ShowError($"Ocorreu um erro inesperado. {status}\n\n{e.Exception.Message}\n\nDetalhes em {log}");
         e.Handled = true;
     }
 }

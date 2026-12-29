@@ -114,7 +114,8 @@ public static partial class TypingRules
             return EditorState.At(
                 state.Document.Replace(index, block with { Text = converted }),
                 index,
-                offset - typed.Length + symbol.Length) with { TypingFormat = state.TypingFormat };
+                offset - typed.Length + symbol.Length) with
+            { TypingFormat = state.TypingFormat };
         }
 
         return null;
