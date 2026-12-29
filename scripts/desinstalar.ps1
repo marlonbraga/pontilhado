@@ -11,6 +11,20 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# O Windows pode segurar o arquivo por alguns instantes depois que o programa fecha.
+function Invoke-ComNovasTentativas([scriptblock] $Acao) {
+    for ($tentativa = 1; ; $tentativa++) {
+        try {
+            & $Acao
+            return
+        }
+        catch {
+            if ($tentativa -ge 20) { throw }
+            Start-Sleep -Milliseconds 500
+        }
+    }
+}
+
 $destino = Join-Path $env:LOCALAPPDATA 'Programs\Pontilhado'
 $programa = Join-Path $destino 'Pontilhado.exe'
 $notas = Join-Path $env:APPDATA 'Pontilhado'
@@ -27,7 +41,7 @@ Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' 
 $atalho = Join-Path ([Environment]::GetFolderPath('Programs')) 'Pontilhado.lnk'
 foreach ($caminho in @($atalho, $destino)) {
     if (Test-Path -LiteralPath $caminho) {
-        Remove-Item -LiteralPath $caminho -Recurse -Force
+        Invoke-ComNovasTentativas { Remove-Item -LiteralPath $caminho -Recurse -Force }
     }
 }
 

@@ -17,6 +17,20 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# O Windows pode segurar o arquivo por alguns instantes depois que o programa fecha.
+function Invoke-ComNovasTentativas([scriptblock] $Acao) {
+    for ($tentativa = 1; ; $tentativa++) {
+        try {
+            & $Acao
+            return
+        }
+        catch {
+            if ($tentativa -ge 20) { throw }
+            Start-Sleep -Milliseconds 500
+        }
+    }
+}
+
 if (-not $Executavel) {
     $candidatos = @(
         (Join-Path $PSScriptRoot 'Pontilhado.exe'),
@@ -41,7 +55,7 @@ if ($emExecucao) {
 }
 
 New-Item -ItemType Directory -Path $destino -Force | Out-Null
-Copy-Item -LiteralPath $Executavel -Destination $programa -Force
+Invoke-ComNovasTentativas { Copy-Item -LiteralPath $Executavel -Destination $programa -Force }
 Unblock-File -LiteralPath $programa
 
 $atalho = (New-Object -ComObject WScript.Shell).CreateShortcut(
