@@ -13,7 +13,7 @@ internal static class WelcomeNote
         """
         ## Olá! Este é seu primeiro post-it
         Escreva como no Notion:
-        - [x] `[]` e espaço cria uma tarefa
+        - [ ] `[]` e espaço cria uma tarefa
         - [ ] `-` e espaço cria uma lista
         - [ ] `->` e espaço cria uma seta →
         - [ ] `#` e espaço cria um título

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Pontilhado</AssemblyName>
+    <RootNamespace>Pontilhado.Desktop</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/pontilhado.ico</ApplicationIcon>
+    <Description>Post-its virtuais com os atalhos do Notion</Description>
+  </PropertyGroup>
+  <!-- Opções usadas só por "dotnet publish": um único .exe que não depende de .NET instalado (F11-01). -->
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- O Windows Forms só é usado para o ícone da bandeja; seus namespaces conflitam com os do WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets/pontilhado.ico" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="../Pontilhado.Infrastructure/Pontilhado.Infrastructure.csproj" />
+    <InternalsVisibleTo Include="Pontilhado.Desktop.Tests" />
+  </ItemGroup>
+</Project>

@@ -13,13 +13,6 @@ public static class SelectionCommands
         return state with { Selection = alreadySelected ? WholeDocument(state.Document) : wholeBlock, TypingFormat = null };
     }
 
-    /// <summary>Conteúdo selecionado, como blocos independentes.</summary>
-    public static NoteDocument Extract(EditorState state) => NoteDocument.Create(state.SelectedRanges().Select(range =>
-    {
-        var block = state.Document.Blocks[range.Index];
-        return block with { Text = block.Text.Slice(range.Start, range.End) };
-    }));
-
     private static TextSelection WholeDocument(NoteDocument document) =>
         new(new TextPosition(0, 0), new TextPosition(document.Blocks.Count - 1, document.Blocks[^1].Text.Length));
 }
