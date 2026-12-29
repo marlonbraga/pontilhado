@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Pontilhado.Domain/Pontilhado.Domain.csproj" />
+  </ItemGroup>
+</Project>
