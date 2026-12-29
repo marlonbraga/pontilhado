@@ -21,7 +21,7 @@ jobs:
       - name: Gerar pacote
         run: |
           $versao = $env:GITHUB_REF_NAME.Substring(1)
-          dotnet publish src/Pontilhado.Desktop --configuration Release --output artifacts/publish -p:Version=$versao
+          dotnet publish src/Pontilhado.Desktop --configuration Release --output artifacts/publish "-p:Version=$versao"
           if ($LASTEXITCODE -ne 0) { throw 'A publicação falhou.' }
           Copy-Item scripts/instalar.ps1, scripts/desinstalar.ps1 artifacts/publish
           Compress-Archive artifacts/publish/* "Pontilhado-$versao-win-x64.zip"
@@ -32,4 +32,10 @@ jobs:
       - name: Criar release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME Pontilhado.exe (Get-Item Pontilhado-*.zip) SHA256SUMS.txt --title "Pontilhado $env:GITHUB_REF_NAME" --generate-notes
+        run: |
+          # Criar a Release pela página do GitHub também cria a tag; nesse caso ela já existe e só recebe os arquivos.
+          gh release view $env:GITHUB_REF_NAME *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:GITHUB_REF_NAME --title "Pontilhado $env:GITHUB_REF_NAME" --generate-notes
+          }
+          gh release upload $env:GITHUB_REF_NAME Pontilhado.exe (Get-Item Pontilhado-*.zip) SHA256SUMS.txt --clobber

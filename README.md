@@ -111,4 +111,5 @@ No Linux e no macOS a solução compila, e os testes de `Domain`, `Application` 
 **Fluxo de mudança:** ajuste a especificação, escreva o teste citando o critério (`// F05-12`) e só então o código.
 Cada push roda formatação, compilação, testes e uma instalação de verdade em Windows ([ci.yml](.github/workflows/ci.yml)).
 
-**Publicar uma versão:** `git tag v1.0.0` e `git push origin v1.0.0`. O GitHub Actions cria a Release.
+**Publicar uma versão:** envie uma tag (`git tag v1.0.1` e `git push origin v1.0.1`) ou crie a Release pela página do GitHub.
+O GitHub Actions testa, gera o executável e anexa os arquivos.
