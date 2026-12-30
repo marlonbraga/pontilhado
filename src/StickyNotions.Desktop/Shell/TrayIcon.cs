@@ -13,7 +13,7 @@ internal sealed class TrayIcon : IDisposable
     private readonly Icon _image;
     private readonly ContextMenuStrip _menu;
 
-    public TrayIcon(TrayActions actions)
+    public TrayIcon(TrayActions actions, StartupRegistration registration)
     {
         var resource = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/StickyNotions;component/Assets/sticky-notions.ico"));
         using (var stream = resource.Stream)
@@ -22,7 +22,7 @@ internal sealed class TrayIcon : IDisposable
         }
 
         var startup = new ToolStripMenuItem("Iniciar com o Windows") { CheckOnClick = true };
-        startup.Click += (_, _) => StartupRegistration.SetEnabled(startup.Checked);
+        startup.Click += (_, _) => registration.SetEnabled(startup.Checked);
 
         _menu = new ContextMenuStrip { ShowCheckMargin = true, ShowImageMargin = false };
         _menu.Items.Add("Novo post-it", null, (_, _) => actions.CreateNote());
@@ -33,7 +33,7 @@ internal sealed class TrayIcon : IDisposable
         _menu.Items.Add(new ToolStripSeparator());
         _menu.Items.Add(startup);
         _menu.Items.Add("Sair", null, (_, _) => actions.Exit());
-        _menu.Opening += (_, _) => startup.Checked = StartupRegistration.IsEnabled;
+        _menu.Opening += (_, _) => startup.Checked = registration.IsEnabled;
 
         _icon = new NotifyIcon { Icon = _image, Text = AppInfo.Name, ContextMenuStrip = _menu, Visible = true };
         _icon.DoubleClick += (_, _) => actions.OpenManager();

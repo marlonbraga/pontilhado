@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Threading;
+using Microsoft.Win32;
 using StickyNotions.Application;
 using StickyNotions.Desktop.Manager;
 using StickyNotions.Desktop.Shell;
@@ -13,6 +14,8 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
 {
     private readonly SingleInstance _instance = new("StickyNotions");
     private readonly DataLocations _data = DataDirectory.Current;
+    private readonly StartupRegistration _startup = new(Registry.CurrentUser);
+    private LegacyTakeover? _legacy;
     private AutoSaver? _saver;
     private NoteBoard? _board;
     private NoteWindows? _windows;
@@ -51,6 +54,7 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
     {
         _tray?.Dispose();
         _saver?.Dispose();
+        _legacy?.Dispose();
         _instance.Dispose();
     }
 
@@ -73,9 +77,11 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
         IReadOnlyList<string> warnings;
         try
         {
-            if (_data.LegacyRoot is { } legacyRoot)
+            _legacy = new LegacyTakeover(LegacyNames.Product, _data, _startup, AskToCloseLegacy);
+            if (!_legacy.Run())
             {
-                new LegacyDataMigration(legacyRoot, _data.Root).Run();
+                Shutdown();
+                return;
             }
 
             warnings = _board.Load();
@@ -87,10 +93,11 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
             return;
         }
 
-        _tray = new TrayIcon(new TrayActions(CreateNote, OpenManager, () => _board.SetVisibilityOfAll(true), () => _board.SetVisibilityOfAll(false), Shutdown));
+        _tray = new TrayIcon(new TrayActions(CreateNote, OpenManager, () => _board.SetVisibilityOfAll(true), () => _board.SetVisibilityOfAll(false), Shutdown), _startup);
         _saver.SaveFailed += (_, failure) => Dispatcher.BeginInvoke(() =>
             _tray.ShowWarning(failure.Exception.Message + "\nO Sticky Notions continuará tentando. Não desligue o computador ainda."));
         _instance.OnSignal(() => Dispatcher.BeginInvoke(OpenManager));
+        _legacy.OnSignal(() => Dispatcher.BeginInvoke(OpenManager));
 
         _windows.OpenVisible();
         if (_windows.Count == 0 && !e.Args.Contains(StartupRegistration.Argument))
@@ -138,6 +145,13 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
         _windows?.CloseAll();
         base.Shutdown();
     }
+
+    private static bool AskToCloseLegacy() =>
+        MessageBox.Show(
+            $"O {LegacyNames.Product} está aberto. Feche-o pelo ícone ao lado do relógio, em \"Sair\", para continuar com as suas notas no {AppInfo.Name}.",
+            AppInfo.Name,
+            MessageBoxButton.RetryCancel,
+            MessageBoxImage.Information) == MessageBoxResult.Retry;
 
     private void CreateNote() => FocusNote(_board!.Create().Id);
 

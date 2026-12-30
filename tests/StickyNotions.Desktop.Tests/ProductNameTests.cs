@@ -1,3 +1,4 @@
+using Microsoft.Win32;
 using StickyNotions.Desktop.Manager;
 using StickyNotions.Desktop.Shell;
 
@@ -18,7 +19,7 @@ public class ProductNameTests
     [Fact(DisplayName = "F13-01 a bandeja mostra o nome Sticky Notions")]
     public void Tray_shows_the_name() => UiThread.Run(() =>
     {
-        using var tray = new TrayIcon(new TrayActions(() => { }, () => { }, () => { }, () => { }, () => { }));
+        using var tray = new TrayIcon(new TrayActions(() => { }, () => { }, () => { }, () => { }, () => { }), new StartupRegistration(Registry.CurrentUser));
 
         Assert.Equal("Sticky Notions", tray.Text);
     });

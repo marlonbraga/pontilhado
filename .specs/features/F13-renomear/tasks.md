@@ -16,7 +16,7 @@
   Gate also runs: `dotnet test --configuration Release`
 - [x] **S2** As notas passam para a pasta nova - F13-05, F13-06, F13-11..13
 - [x] **S3** A migração resiste a falhas, interrupções e conflitos - F13-07..09
-- [ ] **S4** O app convive com o Pontilhado e assume a inicialização - F13-10, F13-23, F13-25, F13-26
+- [x] **S4** O app convive com o Pontilhado e assume a inicialização - F13-10, F13-23, F13-25, F13-26
 - [ ] **S5** O instalador troca o programa - F13-14..16, F13-18, F13-19
   Where: `scripts/instalar.ps1`, `tests/instalacao.ps1`, `.github/workflows/ci.yml`
 - [ ] **S6** Remoção, release e README - F13-17, F13-21, F13-22, F13-24, F13-27
