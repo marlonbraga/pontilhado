@@ -33,3 +33,33 @@
 - **Scope**: Persistência (`Pontilhado.Infrastructure`)
 - **Date**: 2026-12-29
 - **Status**: active
+
+### AD-005
+- **Decision**: Todo critério de aceite tem verificação declarada: o ID no nome de um teste ou de um passo do CI, ou uma linha em `.specs/VERIFICACAO.md` (manual, com motivo; bloqueado, com card). `Pontilhado.Traceability.Tests` faz o CI falhar quando isso não acontece.
+- **Reason**: 42 dos 132 critérios não eram citados e nada impedia que surgissem outros. O nome do teste aparece no resultado, ao contrário de um comentário.
+- **Trade-off**: Nomes de teste mais longos e uma tabela a manter. O teste de um critério bloqueado continua rodando e deve falhar (`KnownDefect`), em vez de ser ignorado.
+- **Scope**: Todas as especificações, testes e workflows
+- **Date**: 2026-12-30
+- **Status**: active
+
+### AD-006
+- **Decision**: A integração com o Windows é testada por peças em qualquer máquina; o aplicativo completo só é testado no CI.
+- **Reason**: O nome da instância única e a chave de início automático são por usuário. Na máquina de quem desenvolve, um teste do app completo mexeria no Pontilhado em uso.
+- **Trade-off**: Uma falha do app completo só aparece depois do push. Algumas classes recebem de fora o que antes era fixo.
+- **Scope**: `Pontilhado.Desktop`, `tests/` e `.github/workflows/`
+- **Date**: 2026-12-30
+- **Status**: active
+
+## Testing
+
+> De `docs/agentes/`, `.github/workflows/ci.yml`, `tests/Directory.Build.props` e dos testes existentes. Confirmado por Marlon em 2026-12-30, com o `tasks.md` da F12.
+
+| Code layer | Test type | Depth | Location | Command |
+| --- | --- | --- | --- | --- |
+| Domain | unidade | cada critério e seus casos de borda | `tests/Pontilhado.Domain.Tests` | `dotnet test --project tests/Pontilhado.Domain.Tests` |
+| Application | unidade, com armazenamento falso e relógio controlado | cada critério e as falhas | `tests/Pontilhado.Application.Tests` | `dotnet test --project tests/Pontilhado.Application.Tests` |
+| Infrastructure | integração com pasta temporária | leitura, gravação, falha e arquivo inválido | `tests/Pontilhado.Infrastructure.Tests` | `dotnet test --project tests/Pontilhado.Infrastructure.Tests` |
+| Desktop | integração com controles e janelas reais | a ação do usuário e o resultado visível | `tests/Pontilhado.Desktop.Tests` | `dotnet test --project tests/Pontilhado.Desktop.Tests` |
+| Executável, scripts e instalação | sistema, só no CI | um cenário por critério | `tests/app-completo.ps1` e `.github/workflows/` | check `Compilar e testar` |
+
+O nome do teste começa com o ID do critério (AD-005). A solução inteira: `dotnet test --configuration Release`.
