@@ -3,6 +3,8 @@
 Post-its virtuais para Windows 11, com fundo de papel pontilhado e os atalhos de escrita do Notion.
 Tudo fica no seu computador: sem conta, sem internet, sem banco de dados e sem Docker.
 
+> O Sticky Notions é um projeto independente. Não é um produto oficial da Notion nem é afiliado a ela.
+
 ![Post-its com listas, tarefas, código e cores diferentes](docs/imagens/post-its.png)
 
 ## Instalar
@@ -19,6 +21,9 @@ powershell -ExecutionPolicy Bypass -File $script
 
 O instalador baixa a versão mais recente, confere o arquivo, abre o Sticky Notions e cria o atalho no menu Iniciar.
 **Para atualizar,** rode as mesmas linhas de novo. Suas notas são mantidas.
+
+**Se você usa o Pontilhado 1.0.0,** o nome antigo deste programa, rode as mesmas linhas. O instalador o substitui, e suas notas aparecem na primeira abertura.
+Se você usa o executável sem instalar, baixe o novo abaixo e feche o Pontilhado antes de abri-lo.
 
 ### Usar sem instalar
 
@@ -81,7 +86,7 @@ A lista completa está em [F05](.specs/features/F05-escrita-notion/spec.md) e [F
 ### Onde ficam as notas
 
 Em `%APPDATA%\StickyNotions\notas`, um arquivo JSON por post-it. Para fazer backup, copie essa pasta.
-Para usar outra pasta, defina a variável de ambiente `STICKYNOTIONS_DADOS`.
+Para usar outra pasta, defina a variável de ambiente `STICKYNOTIONS_DADOS`. A `PONTILHADO_DADOS`, da versão 1.0.0, continua aceita.
 
 ## Organização do projeto
 

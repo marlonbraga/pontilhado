@@ -19,7 +19,7 @@
 - [x] **S4** O app convive com o Pontilhado e assume a inicialização - F13-10, F13-23, F13-25, F13-26
 - [x] **S5** O instalador troca o programa - F13-14..16, F13-18, F13-19
   Where: `scripts/instalar.ps1`, `tests/instalacao.ps1`, `.github/workflows/ci.yml`
-- [ ] **S6** Remoção, release e README - F13-17, F13-21, F13-22, F13-24, F13-27
+- [x] **S6** Remoção, release e README - F13-17, F13-21, F13-22, F13-24, F13-27
   Where: `scripts/desinstalar.ps1`, `scripts/empacotar.ps1`, `.github/workflows/`, `README.md`
 - [ ] **S7** Repositório e Project renomeados, com autorização de Marlon na hora - F13-20
   Depois de renomear, o CI roda de novo com o endereço padrão.

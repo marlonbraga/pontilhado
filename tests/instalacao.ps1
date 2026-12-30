@@ -9,7 +9,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Troca', 'FalhaNaInstalacao', 'Inicializacao', 'NaoPublicada', 'Download', 'AbrirAntigo', 'FalhaNaMigracao')]
+    [ValidateSet('Troca', 'FalhaNaInstalacao', 'Inicializacao', 'NaoPublicada', 'Download', 'AbrirAntigo', 'FalhaNaMigracao', 'Remocao', 'Pacote')]
     [string] $Cenario
 )
 
@@ -237,6 +237,53 @@ function Test-FalhaNaMigracao {
         $trava.Dispose()
     }
     Assert-Verdade ((Get-Notas $antigo).Count -eq 1) 'a nota antiga continua no lugar'
+}
+
+function Test-Remocao {
+    $desinstalador = Join-Path $raiz 'scripts\desinstalar.ps1'
+    $pastas = $novo.Dados, $antigo.Dados, "$($antigo.Dados).migrado-abc"
+
+    Install-Antigo
+    New-ItemProperty -Path $iniciar -Name 'Pontilhado' -Value 'antigo' -Force | Out-Null
+    Assert-Verdade ((Invoke-Script $instalador @('-NaoAbrir')).Codigo -eq 0) 'o Sticky Notions foi instalado'
+    Install-Antigo # os dois instalados
+    New-ItemProperty -Path $iniciar -Name 'Pontilhado' -Value 'antigo' -Force | Out-Null
+    foreach ($pasta in $pastas) {
+        New-Item -ItemType Directory -Path "$pasta\notas" -Force | Out-Null
+        Set-Content -LiteralPath "$pasta\notas\a.json" -Value 'nota'
+    }
+
+    Assert-Verdade ((Invoke-Script $desinstalador).Codigo -eq 0) 'a remoção terminou sem erro'
+    foreach ($versao in $novo, $antigo) {
+        Assert-Verdade (-not (Test-Path $versao.Pasta) -and -not (Test-Path $versao.Atalho)) "o programa e o atalho saíram: $($versao.Processo)"
+        Assert-Verdade ($null -eq (Get-Valor $iniciar $versao.Processo)) "a inicialização saiu: $($versao.Processo)"
+    }
+    foreach ($pasta in $pastas) { Assert-Verdade (Test-Path "$pasta\notas\a.json") "as notas ficaram em $pasta" }
+
+    Assert-Verdade ((Invoke-Script $desinstalador @('-ApagarNotas')).Codigo -eq 0) 'a remoção com -ApagarNotas terminou sem erro'
+    foreach ($pasta in $pastas) { Assert-Verdade (-not (Test-Path $pasta)) "as notas foram apagadas de $pasta" }
+}
+
+function Test-Pacote {
+    Assert-Verdade ((Invoke-Script (Join-Path $raiz 'scripts\empacotar.ps1') @('-Versao', '9.8.7')).Codigo -eq 0) 'o pacote foi gerado'
+    $saida = Join-Path $raiz 'artifacts\release'
+    $zip = 'StickyNotions-9.8.7-win-x64.zip'
+    $nomes = @(Get-ChildItem $saida | ForEach-Object Name | Sort-Object)
+    Assert-Verdade ("$nomes" -eq "SHA256SUMS.txt $zip StickyNotions.exe") "os arquivos são os esperados: $nomes"
+    Assert-Verdade ((Get-Item "$saida\StickyNotions.exe").VersionInfo.FileVersion -like '9.8.7*') 'o executável tem a versão da tag'
+
+    $linhas = Get-Content "$saida\SHA256SUMS.txt"
+    foreach ($arquivo in 'StickyNotions.exe', $zip) {
+        $esperada = "$((Get-FileHash "$saida\$arquivo" -Algorithm SHA256).Hash.ToLower())  $arquivo"
+        Assert-Verdade ($linhas -contains $esperada) "o hash confere: $arquivo"
+    }
+
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $aberto = [IO.Compression.ZipFile]::OpenRead("$saida\$zip")
+    try { $dentro = @($aberto.Entries | ForEach-Object FullName) } finally { $aberto.Dispose() }
+    foreach ($arquivo in 'StickyNotions.exe', 'instalar.ps1', 'desinstalar.ps1') {
+        Assert-Verdade ($dentro -contains $arquivo) "o zip contém $arquivo"
+    }
 }
 
 Clear-Tudo

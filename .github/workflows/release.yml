@@ -19,16 +19,7 @@ jobs:
       - name: Testar
         run: dotnet test --configuration Release
       - name: Gerar pacote
-        run: |
-          $versao = $env:GITHUB_REF_NAME.Substring(1)
-          dotnet publish src/StickyNotions.Desktop --configuration Release --output artifacts/publish "-p:Version=$versao"
-          if ($LASTEXITCODE -ne 0) { throw 'A publicação falhou.' }
-          Copy-Item scripts/instalar.ps1, scripts/desinstalar.ps1 artifacts/publish
-          Compress-Archive artifacts/publish/* "StickyNotions-$versao-win-x64.zip"
-          Copy-Item artifacts/publish/StickyNotions.exe .
-          Get-FileHash StickyNotions.exe, "StickyNotions-$versao-win-x64.zip" -Algorithm SHA256 |
-            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path -Leaf $_.Path)" } |
-            Set-Content SHA256SUMS.txt
+        run: ./scripts/empacotar.ps1 -Versao ($env:GITHUB_REF_NAME.Substring(1))
       - name: Criar release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,4 +29,4 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             gh release create $env:GITHUB_REF_NAME --title "Sticky Notions $env:GITHUB_REF_NAME" --generate-notes
           }
-          gh release upload $env:GITHUB_REF_NAME StickyNotions.exe (Get-Item StickyNotions-*.zip) SHA256SUMS.txt --clobber
+          gh release upload $env:GITHUB_REF_NAME (Get-Item artifacts/release/*) --clobber

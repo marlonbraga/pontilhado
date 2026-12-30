@@ -61,6 +61,12 @@ jobs:
       - name: F13-07 se a migração falha, o app avisa e não abre sem as notas
         shell: powershell
         run: ./tests/instalacao.ps1 -Cenario FalhaNaMigracao
+      - name: F13-17 F13-27 a remoção alcança o Pontilhado e só apaga as notas quando pedido
+        shell: powershell
+        run: ./tests/instalacao.ps1 -Cenario Remocao
+      - name: F13-24 o pacote da release traz o executável, o zip com os scripts e os hashes
+        shell: powershell
+        run: ./tests/instalacao.ps1 -Cenario Pacote
       - uses: actions/upload-artifact@v6
         with:
           name: StickyNotions
