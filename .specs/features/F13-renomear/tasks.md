@@ -15,7 +15,7 @@
   Primeiro atualiza F01 a F12 com o nome novo; depois `git mv` e a troca nos arquivos, inclusive scripts e workflows.
   Gate also runs: `dotnet test --configuration Release`
 - [x] **S2** As notas passam para a pasta nova - F13-05, F13-06, F13-11..13
-- [ ] **S3** A migração resiste a falhas, interrupções e conflitos - F13-07..09
+- [x] **S3** A migração resiste a falhas, interrupções e conflitos - F13-07..09
 - [ ] **S4** O app convive com o Pontilhado e assume a inicialização - F13-10, F13-23, F13-25, F13-26
 - [ ] **S5** O instalador troca o programa - F13-14..16, F13-18, F13-19
   Where: `scripts/instalar.ps1`, `tests/instalacao.ps1`, `.github/workflows/ci.yml`

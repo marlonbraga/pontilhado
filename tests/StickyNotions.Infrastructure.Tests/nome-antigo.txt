@@ -4,4 +4,4 @@
 README.md	1	Descrição do papel
 src/StickyNotions.Infrastructure/LegacyNames.cs	2	Nomes da v1.0.0 usados na migração
 tests/StickyNotions.Infrastructure.Tests/DataDirectoryTests.cs	4	Testes da migração
-tests/StickyNotions.Infrastructure.Tests/LegacyDataMigrationTests.cs	2	Testes da migração
+tests/StickyNotions.Infrastructure.Tests/LegacyDataMigrationTests.cs	5	Testes da migração
