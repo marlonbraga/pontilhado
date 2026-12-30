@@ -1,6 +1,8 @@
 # Instalação e distribuição Specification
 
-> Migrada da especificação anterior do projeto. Descreve o que já está implementado. Ainda não passou pela aprovação do fluxo tlc.
+**Approved**: 2026-12-29 - user: "pode aprovar"
+
+> Migrada da especificação anterior do projeto. Descreve o que já está implementado.
 
 ## Problem Statement
 
@@ -37,7 +39,7 @@ Extraído dos critérios que já existiam.
 
 ## Answers
 
-none - no question was asked (migração)
+- Q1 o "Must never" extraído dos critérios está completo?: "must never: está ok" - criteria F11-03, F11-06
 
 ## User Stories
 

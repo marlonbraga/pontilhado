@@ -1,7 +1,7 @@
 # Especificações do Pontilhado
 
 Este diretório descreve **o que** o aplicativo faz e é a referência para aceitar ou recusar uma mudança. Segue o formato da skill `tlc-spec-driven`.
-O **como** está em [`../docs/arquitetura.md`](../docs/arquitetura.md).
+O **como** está em [`../docs/arquitetura.md`](../docs/arquitetura.md). As decisões e os motivos estão em [`STATE.md`](STATE.md).
 
 ## Como ler
 

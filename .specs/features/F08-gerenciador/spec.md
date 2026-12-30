@@ -1,6 +1,8 @@
 # Gerenciador de post-its Specification
 
-> Migrada da especificação anterior do projeto. Descreve o que já está implementado. Ainda não passou pela aprovação do fluxo tlc.
+**Approved**: 2026-12-29 - user: "pode aprovar"
+
+> Migrada da especificação anterior do projeto. Descreve o que já está implementado.
 
 ## Problem Statement
 
@@ -34,7 +36,7 @@ None - nenhum serviço de terceiro é chamado.
 
 ## Answers
 
-none - no question was asked (migração)
+- Q1 o "Must never" extraído dos critérios está completo?: "must never: está ok" - criteria F08-06
 
 ## User Stories
 

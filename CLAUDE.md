@@ -10,7 +10,7 @@ App Windows. Quadro no GitHub Projects. Marlon é o tech lead e PO, e aprova as 
 - Development → Testing → Done não exigem aprovação: cumpridas as condições da etapa, mova o card e siga.
 - Se travar, marque o card (Waiting, Blocked ou Impediment) e diga o que falta.
 - A skill base é `tlc-spec-driven`. Onde os caminhos da skill divergirem dos deste arquivo, valem os deste arquivo.
-- Especificações seguem o formato da skill, em `.specs/features/FNN-nome/` (`spec.md`, `design.md`, `tasks.md`). Leia `.specs/README.md`. A arquitetura e os ADRs ficam em `docs/arquitetura.md`. Tudo é versionado.
+- Especificações seguem o formato da skill, em `.specs/features/FNN-nome/` (`spec.md`, `design.md`, `tasks.md`). Leia `.specs/README.md`. A visão da arquitetura fica em `docs/arquitetura.md` e as decisões (ADRs) em `.specs/STATE.md`. Tudo é versionado.
 - Para mudar um comportamento: altere primeiro a especificação, depois o teste, depois o código.
 - Na `main` só se entra por PR, com o check `Compilar e testar` aprovado.
 - Nenhuma fase do tlc pode ser pulada por a feature parecer pequena.
@@ -44,7 +44,7 @@ Discuta as alternativas com Marlon antes de decidir. O `design.md` deve conter:
 - atributos de qualidade;
 - notas de risco;
 - C4 em Mermaid, no mínimo níveis 1 a 3;
-- links para os ADRs em `docs/arquitetura.md` e, se houver, para os mockups.
+- links para os ADRs (`AD-NNN` em `.specs/STATE.md`) e, se houver, para os mockups.
 
 Defina os testes que garantem cada critério de aceite (ID do critério, tipo de teste, cenário) e registre no `tasks.md`. Defina também os testes de arquitetura, a partir dos existentes em `tests/Pontilhado.Infrastructure.Tests/ArchitectureTests.cs`.
 
@@ -52,12 +52,12 @@ Se um critério precisar mudar ou surgir um novo, atualize o `spec.md` e peça a
 
 Apoio:
 
-- ADRs: registre um por decisão relevante na seção "Decisões" de `docs/arquitetura.md`, no formato atual (Contexto, Decisão, Consequência). Use `adr-setup` só se Marlon pedir para separar os ADRs em arquivos.
+- ADRs: registre as decisões de projeto como `AD-NNN` na seção `## Decisions` de `.specs/STATE.md`, no formato da skill. Decisões que só afetam a feature ficam no `design.md`. Não apague decisão antiga: marque como `superseded by AD-NNN`. Não use `adr-setup`, para não criar um segundo registro.
 - `threat-model`: criar na primeira vez; atualizar quando surgir dado, integração ou acesso novo.
 - `Archify`: só para visualizar. A fonte oficial do C4 é o Mermaid do `design.md`.
 - Mockups: `Impeccable` se a interface for web. Mockups do Claude Design são feitos fora do Claude Code; peça o link a Marlon.
 
-Entrega: `design.md`, `tasks.md` com o plano de testes e ADRs. Não escreva código de produção.
+Entrega: `design.md`, `tasks.md` com o plano de testes e as decisões em `.specs/STATE.md`. Não escreva código de produção.
 
 ## Development
 
