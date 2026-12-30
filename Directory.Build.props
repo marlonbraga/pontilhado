@@ -12,7 +12,7 @@
     <PublishDocumentationFiles>false</PublishDocumentationFiles>
     <DebugType>embedded</DebugType>
     <Version>1.0.0</Version>
-    <Product>Pontilhado</Product>
+    <Product>Sticky Notions</Product>
     <!-- Permite compilar a solução inteira fora do Windows; executar a interface continua exigindo Windows. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>

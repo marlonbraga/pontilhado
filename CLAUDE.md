@@ -1,4 +1,4 @@
-# pontilhado: fluxo de trabalho dos agentes
+# sticky-notions: fluxo de trabalho dos agentes
 
 App Windows. Quadro no GitHub Projects. Marlon é o tech lead e PO, e aprova as passagens indicadas abaixo.
 

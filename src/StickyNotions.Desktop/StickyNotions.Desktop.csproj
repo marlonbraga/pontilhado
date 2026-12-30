@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>StickyNotions</AssemblyName>
+    <RootNamespace>StickyNotions.Desktop</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/sticky-notions.ico</ApplicationIcon>
+    <Description>Post-its virtuais com os atalhos do Notion</Description>
+  </PropertyGroup>
+  <!-- Opções usadas só por "dotnet publish": um único .exe que não depende de .NET instalado (F11-01). -->
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- O Windows Forms só é usado para o ícone da bandeja; seus namespaces conflitam com os do WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets/sticky-notions.ico" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="../StickyNotions.Infrastructure/StickyNotions.Infrastructure.csproj" />
+    <InternalsVisibleTo Include="StickyNotions.Desktop.Tests" />
+  </ItemGroup>
+</Project>

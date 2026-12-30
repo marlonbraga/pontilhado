@@ -1,4 +1,4 @@
-# Especificações do Pontilhado
+# Especificações do Sticky Notions
 
 Este diretório descreve **o que** o aplicativo faz e é a referência para aceitar ou recusar uma mudança. Segue o formato da skill `tlc-spec-driven`.
 O **como** está em [`../docs/arquitetura.md`](../docs/arquitetura.md). As decisões e os motivos estão em [`STATE.md`](STATE.md).
@@ -53,7 +53,7 @@ Os testes citam o critério que cobrem (procure por `F05-12`, por exemplo).
 | F10 | Pronto | Não | Menu da bandeja; iniciar com o Windows |
 | F11 | Pronto | O CI instala, abre e remove o app | Aviso do SmartScreen |
 | F12 | Especificação aprovada | | |
-| F13 | Design e tarefas aprovados | | |
+| F13 | Em desenvolvimento | | |
 
 ## Fora do escopo
 

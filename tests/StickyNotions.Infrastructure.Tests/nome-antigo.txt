@@ -1,0 +1,4 @@
+.specs/features/F13-renomear/	*	Especificação da troca de nome
+.specs/README.md	2	Descrição do papel
+.specs/features/F03-aparencia/spec.md	3	Descrição do papel
+README.md	1	Descrição do papel

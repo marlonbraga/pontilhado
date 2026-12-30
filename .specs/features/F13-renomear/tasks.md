@@ -11,7 +11,7 @@
 
 ## Slices
 
-- [ ] **S1** O app compila, abre e se apresenta com o nome novo - F13-01..04
+- [x] **S1** O app compila, abre e se apresenta com o nome novo - F13-01..04
   Primeiro atualiza F01 a F12 com o nome novo; depois `git mv` e a troca nos arquivos, inclusive scripts e workflows.
   Gate also runs: `dotnet test --configuration Release`
 - [ ] **S2** As notas passam para a pasta nova - F13-05, F13-06, F13-11..13

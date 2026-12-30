@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StickyNotions.Domain/StickyNotions.Domain.csproj" />
+    <Project Path="src/StickyNotions.Application/StickyNotions.Application.csproj" />
+    <Project Path="src/StickyNotions.Infrastructure/StickyNotions.Infrastructure.csproj" />
+    <Project Path="src/StickyNotions.Desktop/StickyNotions.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StickyNotions.Domain.Tests/StickyNotions.Domain.Tests.csproj" />
+    <Project Path="tests/StickyNotions.Application.Tests/StickyNotions.Application.Tests.csproj" />
+    <Project Path="tests/StickyNotions.Infrastructure.Tests/StickyNotions.Infrastructure.Tests.csproj" />
+    <Project Path="tests/StickyNotions.Desktop.Tests/StickyNotions.Desktop.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,11 +1,11 @@
 ﻿<#
 .SYNOPSIS
-    Instala o Pontilhado para o usuário atual, sem precisar de administrador.
+    Instala o Sticky Notions para o usuário atual, sem precisar de administrador.
 .DESCRIPTION
-    Copia Pontilhado.exe para %LOCALAPPDATA%\Programs\Pontilhado e cria um atalho no menu Iniciar.
+    Copia StickyNotions.exe para %LOCALAPPDATA%\Programs\StickyNotions e cria um atalho no menu Iniciar.
     Rodar de novo atualiza a versão instalada. As notas não são alteradas.
 .PARAMETER Executavel
-    Caminho do Pontilhado.exe. Por padrão, procura ao lado deste script e em artifacts\publish;
+    Caminho do StickyNotions.exe. Por padrão, procura ao lado deste script e em artifacts\publish;
     se não encontrar, baixa a versão mais recente do GitHub.
 .PARAMETER NaoAbrir
     Não abre o aplicativo ao terminar.
@@ -34,23 +34,23 @@ function Invoke-ComNovasTentativas([scriptblock] $Acao) {
 
 if (-not $Executavel) {
     $candidatos = @(
-        (Join-Path $PSScriptRoot 'Pontilhado.exe'),
-        (Join-Path $PSScriptRoot '..\artifacts\publish\Pontilhado.exe')
+        (Join-Path $PSScriptRoot 'StickyNotions.exe'),
+        (Join-Path $PSScriptRoot '..\artifacts\publish\StickyNotions.exe')
     )
     $Executavel = $candidatos | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 }
 
 $baixado = $null
 if (-not $Executavel) {
-    $origem = 'https://github.com/marlonbraga/pontilhado/releases/latest/download'
-    $baixado = Join-Path ([IO.Path]::GetTempPath()) "Pontilhado-$([Guid]::NewGuid()).exe"
+    $origem = 'https://github.com/marlonbraga/sticky-notions/releases/latest/download'
+    $baixado = Join-Path ([IO.Path]::GetTempPath()) "StickyNotions-$([Guid]::NewGuid()).exe"
     $ProgressPreference = 'SilentlyContinue' # a barra de progresso deixa o download muito lento no PowerShell 5.1
 
     Write-Host 'Baixando a versão mais recente (cerca de 70 MB)...'
-    Invoke-WebRequest -Uri "$origem/Pontilhado.exe" -OutFile $baixado -UseBasicParsing
+    Invoke-WebRequest -Uri "$origem/StickyNotions.exe" -OutFile $baixado -UseBasicParsing
     $hashes = "$baixado.txt"
     Invoke-WebRequest -Uri "$origem/SHA256SUMS.txt" -OutFile $hashes -UseBasicParsing
-    $linha = Get-Content -LiteralPath $hashes | Where-Object { $_ -match '\sPontilhado\.exe$' }
+    $linha = Get-Content -LiteralPath $hashes | Where-Object { $_ -match '\sStickyNotions\.exe$' }
     Remove-Item -LiteralPath $hashes
     if (-not $linha -or ($linha -split '\s+')[0] -ne (Get-FileHash -LiteralPath $baixado -Algorithm SHA256).Hash) {
         Remove-Item -LiteralPath $baixado
@@ -63,10 +63,10 @@ elseif (-not (Test-Path -LiteralPath $Executavel)) {
     throw "Arquivo não encontrado: $Executavel"
 }
 
-$destino = Join-Path $env:LOCALAPPDATA 'Programs\Pontilhado'
-$programa = Join-Path $destino 'Pontilhado.exe'
+$destino = Join-Path $env:LOCALAPPDATA 'Programs\StickyNotions'
+$programa = Join-Path $destino 'StickyNotions.exe'
 
-$emExecucao = Get-Process -Name 'Pontilhado' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $programa }
+$emExecucao = Get-Process -Name 'StickyNotions' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $programa }
 if ($emExecucao) {
     Write-Host 'Fechando a versão em execução...'
     Start-Sleep -Seconds 1 # tempo para o salvamento automático terminar
@@ -82,13 +82,13 @@ if ($baixado) {
 }
 
 $atalho = (New-Object -ComObject WScript.Shell).CreateShortcut(
-    (Join-Path ([Environment]::GetFolderPath('Programs')) 'Pontilhado.lnk'))
+    (Join-Path ([Environment]::GetFolderPath('Programs')) 'Sticky Notions.lnk'))
 $atalho.TargetPath = $programa
 $atalho.WorkingDirectory = $destino
 $atalho.Description = 'Post-its virtuais com os atalhos do Notion'
 $atalho.Save()
 
-Write-Host "Pontilhado instalado em $destino" -ForegroundColor Green
+Write-Host "Sticky Notions instalado em $destino" -ForegroundColor Green
 if (-not $NaoAbrir) {
     Start-Process -FilePath $programa
 }

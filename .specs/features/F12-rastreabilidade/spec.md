@@ -2,7 +2,7 @@
 
 **Approved**: 2026-12-30 - user: "Aprovo"
 
-> Card [#4](https://github.com/marlonbraga/pontilhado/issues/4).
+> Card [#4](https://github.com/marlonbraga/sticky-notions/issues/4).
 
 ## Problem Statement
 
@@ -101,4 +101,4 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 
 ## Sources
 
-- Card [#4](https://github.com/marlonbraga/pontilhado/issues/4) - só tem título; o escopo vem das respostas acima
+- Card [#4](https://github.com/marlonbraga/sticky-notions/issues/4) - só tem título; o escopo vem das respostas acima

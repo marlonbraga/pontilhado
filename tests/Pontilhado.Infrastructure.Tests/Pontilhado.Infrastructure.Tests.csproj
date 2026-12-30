@@ -1,5 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <ProjectReference Include="../../src/Pontilhado.Infrastructure/Pontilhado.Infrastructure.csproj" />
-  </ItemGroup>
-</Project>

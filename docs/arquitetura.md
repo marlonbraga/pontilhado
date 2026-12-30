@@ -3,18 +3,18 @@
 ## Visão geral
 
 ```
-┌──────────────────────────────────────────────┐
-│ Pontilhado.Desktop          (WPF, Windows)   │  janelas, editor, bandeja
-└───────┬──────────────────────────┬───────────┘
-        │                          │ composição
-        ▼                          ▼
-┌───────────────────────┐  ┌───────────────────────────┐
-│ Pontilhado.Application│◄─┤ Pontilhado.Infrastructure │  arquivos JSON
-└───────┬───────────────┘  └───────────┬───────────────┘
-        ▼                              │
-┌──────────────────────────────────────▼───────┐
-│ Pontilhado.Domain        (sem dependências)  │  Note, blocos, regras do Notion
-└──────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│ StickyNotions.Desktop          (WPF, Windows)       │  janelas, editor, bandeja
+└───────┬─────────────────────────────┬───────────────┘
+        │                             │ composição
+        ▼                             ▼
+┌──────────────────────────┐  ┌──────────────────────────────┐
+│ StickyNotions.Application│◄─┤ StickyNotions.Infrastructure │  arquivos JSON
+└───────┬──────────────────┘  └───────┬──────────────────────┘
+        ▼                             │
+┌─────────────────────────────────────▼───────────────┐
+│ StickyNotions.Domain        (sem dependências)      │  Note, blocos, regras do Notion
+└─────────────────────────────────────────────────────┘
 ```
 
 As dependências apontam sempre para dentro. Testes de arquitetura quebram o build se isso mudar.
