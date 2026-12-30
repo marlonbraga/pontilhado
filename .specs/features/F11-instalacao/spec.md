@@ -49,8 +49,8 @@ Extraído dos critérios que já existiam.
 
 **Acceptance Criteria** - Instalar, atualizar e remover:
 
-1. **F11-01** O app SHALL ser distribuído como um único `Pontilhado.exe` (x64) que contém o runtime do .NET.
-2. **F11-02** WHEN o usuário roda `scripts/instalar.ps1` THEN o script SHALL instalar em `%LOCALAPPDATA%\Programs\Pontilhado` e criar um atalho no menu Iniciar.
+1. **F11-01** O app SHALL ser distribuído como um único `StickyNotions.exe` (x64) que contém o runtime do .NET.
+2. **F11-02** WHEN o usuário roda `scripts/instalar.ps1` THEN o script SHALL instalar em `%LOCALAPPDATA%\Programs\StickyNotions` e criar um atalho no menu Iniciar.
 3. **F11-06** IF não há um executável por perto THEN o instalador SHALL baixar a versão mais recente e conferir o SHA-256 antes de instalar.
 4. **F11-03** WHEN o usuário roda `scripts/desinstalar.ps1` THEN o script SHALL remover o programa, o atalho e a inicialização automática, e SHALL apagar as notas somente com o parâmetro `-ApagarNotas`.
 5. **F11-04** WHEN uma tag `v*` é criada no GitHub THEN o workflow SHALL gerar uma Release com o executável, os scripts e o hash SHA-256.

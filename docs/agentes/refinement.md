@@ -10,7 +10,7 @@ Discuta as alternativas com Marlon antes de decidir. O `design.md` deve conter:
 - C4 em Mermaid, no mínimo níveis 1 a 3;
 - links para os ADRs (`AD-NNN` em `.specs/STATE.md`) e, se houver, para os mockups.
 
-Defina os testes que garantem cada critério de aceite (ID do critério, tipo de teste, cenário) e registre no `tasks.md`. Defina também os testes de arquitetura, a partir dos existentes em `tests/Pontilhado.Infrastructure.Tests/ArchitectureTests.cs`.
+Defina os testes que garantem cada critério de aceite (ID do critério, tipo de teste, cenário) e registre no `tasks.md`. Defina também os testes de arquitetura, a partir dos existentes em `tests/StickyNotions.Infrastructure.Tests/ArchitectureTests.cs`.
 
 Se um critério precisar mudar ou surgir um novo, atualize o `spec.md` e peça a aprovação de Marlon.
 

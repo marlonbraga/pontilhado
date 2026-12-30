@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/StickyNotions.Domain/StickyNotions.Domain.csproj" />
+  </ItemGroup>
+</Project>

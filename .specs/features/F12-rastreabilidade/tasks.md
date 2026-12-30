@@ -10,12 +10,12 @@ Só começa depois que a F13 estiver na `main`. Os caminhos usam os nomes de hoj
 ## Slices
 
 - [ ] **S1** Ler critérios, citações e marcas e mostrar o relatório do repositório real - F12-02, F12-03, F12-08, F12-10
-  Onde: `tests/Pontilhado.Traceability.Tests/`, `.specs/VERIFICACAO.md`, `Pontilhado.slnx`
+  Onde: `tests/StickyNotions.Traceability.Tests/`, `.specs/VERIFICACAO.md`, `StickyNotions.slnx`
   Critério sem verificação aparece no relatório, mas ainda não reprova; isso muda em S6.
 - [ ] **S2** Isolar os testes dos dados reais e manter ativo o teste de um defeito conhecido - F12-07, F12-09
   Onde: `tests/Shared/`, `tests/Directory.Build.props`, `tests/app-completo.ps1` (só a recusa fora do CI)
 - [ ] **S3** Conferir e provar os critérios do editor: F05, F06 e F07 - F12-05, F12-06, F12-11
-  Onde: `tests/Pontilhado.Domain.Tests`, `tests/Pontilhado.Desktop.Tests`, `Editor/BlockEditor.cs`, `auditoria.md`
+  Onde: `tests/StickyNotions.Domain.Tests`, `tests/StickyNotions.Desktop.Tests`, `Editor/BlockEditor.cs`, `auditoria.md`
 - [ ] **S4** Conferir e provar os critérios de notas, janelas, gerenciador e arquivos: F01 a F04, F08 e F09 - F12-05, F12-06, F12-11
   Onde: os quatro projetos de teste e `auditoria.md`
 - [ ] **S5** Conferir e provar os critérios de bandeja, instalação e renomeação: F10, F11 e F13 - F12-05, F12-06, F12-11
@@ -41,7 +41,7 @@ Só começa depois que a F13 estiver na `main`. Os caminhos usam os nomes de hoj
 | F12-09 | integração, em cada projeto | A pasta de dados do teste fica fora de `%APPDATA%` |
 | F12-09 | integração | `app-completo.ps1` termina com erro sem `GITHUB_ACTIONS` e não abre o app |
 | F12-10 | unidade | `#12` passa; vazio e texto sem número falham |
-| Arquitetura | unidade | `Pontilhado.Traceability.Tests` não referencia projetos do app; nenhum assembly do app referencia `System.Net.*` (F09-09) |
+| Arquitetura | unidade | `StickyNotions.Traceability.Tests` não referencia projetos do app; nenhum assembly do app referencia `System.Net.*` (F09-09) |
 
 A prova prevista para cada um dos 42 critérios sem citação está em [design.md](design.md), "Como cada critério sem citação será verificado".
 

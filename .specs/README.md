@@ -1,4 +1,4 @@
-# Especificações do Pontilhado
+# Especificações do Sticky Notions
 
 Este diretório descreve **o que** o aplicativo faz e é a referência para aceitar ou recusar uma mudança. Segue o formato da skill `tlc-spec-driven`.
 O **como** está em [`../docs/arquitetura.md`](../docs/arquitetura.md). As decisões e os motivos estão em [`STATE.md`](STATE.md).
@@ -7,7 +7,7 @@ O **como** está em [`../docs/arquitetura.md`](../docs/arquitetura.md). As decis
 
 - Cada funcionalidade tem uma pasta própria: `features/FNN-nome/spec.md`.
 - Cada critério de aceite começa com um identificador estável, como `F05-12`, e usa a notação EARS (`WHEN`, `WHILE`, `WHERE`, `IF … THEN`, `SHALL`). Testes, commits e issues citam o ID.
-- IDs nunca são renumerados nem reaproveitados. A próxima funcionalidade é a `F13`.
+- IDs nunca são renumerados nem reaproveitados. A próxima funcionalidade é a `F14`.
 - Os títulos das seções ficam em inglês porque o validador da skill os exige; o conteúdo é em português.
 - Antes de pedir aprovação: `python3 <pasta-da-skill>/scripts/validate_spec.py FNN-nome --root .`
 - Para mudar um comportamento: altere primeiro a especificação, depois o teste, depois o código.
@@ -33,6 +33,7 @@ que responde aos mesmos atalhos de formatação do Notion. O aplicativo é local
 | [F10](features/F10-bandeja/spec.md) | Ícone na bandeja e instância única | Complemento: sem ele não há como reabrir post-its escondidos |
 | [F11](features/F11-instalacao/spec.md) | Instalação e distribuição | Pedido |
 | [F12](features/F12-rastreabilidade/spec.md) | Rastreabilidade entre critérios e testes | Card #4 |
+| [F13](features/F13-renomear/spec.md) | Renomear para Sticky Notions | Card #3 |
 
 ## Acompanhamento
 
@@ -51,7 +52,8 @@ Os testes citam o critério que cobrem (procure por `F05-12`, por exemplo).
 | F09 | Pronto | Sim, exceto o fim da sessão do Windows | Desligar o computador logo depois de digitar |
 | F10 | Pronto | Não | Menu da bandeja; iniciar com o Windows |
 | F11 | Pronto | O CI instala, abre e remove o app | Aviso do SmartScreen |
-| F12 | Projeto aprovado; aguarda a F13 | | |
+| F12 | Projeto aprovado; aguarda a F13 na `main` | | |
+| F13 | Pronto | Sim; a instalação, só no CI | Trocar a v1.0.0 em uso e reiniciar o computador; instalar pelo README depois da release |
 
 ## Fora do escopo
 

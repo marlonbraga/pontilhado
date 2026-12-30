@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../src/StickyNotions.Infrastructure/StickyNotions.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

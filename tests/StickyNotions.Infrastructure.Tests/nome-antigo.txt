@@ -1,0 +1,14 @@
+.specs/features/F13-renomear/	*	Especificação da troca de nome
+.specs/features/F03-aparencia/spec.md	3	Descrição do papel
+src/StickyNotions.Infrastructure/LegacyNames.cs	2	Nomes da v1.0.0 usados na migração
+tests/StickyNotions.Infrastructure.Tests/DataDirectoryTests.cs	4	Testes da migração
+tests/StickyNotions.Infrastructure.Tests/LegacyDataMigrationTests.cs	5	Testes da migração
+tests/StickyNotions.Desktop.Tests/LegacyTakeoverTests.cs	14	Testes da migração
+scripts/instalar.ps1	11	Troca da v1.0.0 instalada
+scripts/desinstalar.ps1	4	Remoção da v1.0.0 instalada
+tests/instalacao.ps1	18	Teste da troca da v1.0.0
+.github/workflows/ci.yml	3	Nomes dos passos que testam a troca
+README.md	4	Descrição do papel e passagem da v1.0.0
+.specs/README.md	2	Descrição do papel
+.specs/features/F12-rastreabilidade/design.md	1	Ordem em relação à troca de nome
+.specs/features/F12-rastreabilidade/review.md	8	Revisão feita antes da troca de nome

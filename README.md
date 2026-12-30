@@ -1,7 +1,9 @@
-# Pontilhado
+# Sticky Notions
 
 Post-its virtuais para Windows 11, com fundo de papel pontilhado e os atalhos de escrita do Notion.
 Tudo fica no seu computador: sem conta, sem internet, sem banco de dados e sem Docker.
+
+> O Sticky Notions é um projeto independente. Não é um produto oficial da Notion nem é afiliado a ela.
 
 ![Post-its com listas, tarefas, código e cores diferentes](docs/imagens/post-its.png)
 
@@ -12,28 +14,31 @@ Precisa de Windows 11 ou 10 (64 bits). Não é preciso instalar o .NET nem ser a
 Abra o **PowerShell** em qualquer pasta, cole as linhas abaixo e tecle `Enter`:
 
 ```powershell
-$script = "$env:TEMP\instalar-pontilhado.ps1"
-Invoke-WebRequest https://raw.githubusercontent.com/marlonbraga/pontilhado/main/scripts/instalar.ps1 -OutFile $script -UseBasicParsing
+$script = "$env:TEMP\instalar-sticky-notions.ps1"
+Invoke-WebRequest https://raw.githubusercontent.com/marlonbraga/sticky-notions/main/scripts/instalar.ps1 -OutFile $script -UseBasicParsing
 powershell -ExecutionPolicy Bypass -File $script
 ```
 
-O instalador baixa a versão mais recente, confere o arquivo, abre o Pontilhado e cria o atalho no menu Iniciar.
+O instalador baixa a versão mais recente, confere o arquivo, abre o Sticky Notions e cria o atalho no menu Iniciar.
 **Para atualizar,** rode as mesmas linhas de novo. Suas notas são mantidas.
+
+**Se você usa o Pontilhado 1.0.0,** o nome antigo deste programa, rode as mesmas linhas. O instalador o substitui, e suas notas aparecem na primeira abertura.
+Se você usa o executável sem instalar, baixe o novo abaixo e feche o Pontilhado antes de abri-lo.
 
 ### Usar sem instalar
 
-Baixe o [Pontilhado.exe](https://github.com/marlonbraga/pontilhado/releases/latest/download/Pontilhado.exe) e dê dois cliques.
+Baixe o [StickyNotions.exe](https://github.com/marlonbraga/sticky-notions/releases/latest/download/StickyNotions.exe) e dê dois cliques.
 
 O executável não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador".
 Clique em **Mais informações → Executar assim mesmo**.
 
-> Na página de [Releases](https://github.com/marlonbraga/pontilhado/releases/latest), os arquivos **Source code** contêm só o código-fonte, não o programa.
+> Na página de [Releases](https://github.com/marlonbraga/sticky-notions/releases/latest), os arquivos **Source code** contêm só o código-fonte, não o programa.
 
 ### Remover
 
 ```powershell
-$script = "$env:TEMP\desinstalar-pontilhado.ps1"
-Invoke-WebRequest https://raw.githubusercontent.com/marlonbraga/pontilhado/main/scripts/desinstalar.ps1 -OutFile $script -UseBasicParsing
+$script = "$env:TEMP\desinstalar-sticky-notions.ps1"
+Invoke-WebRequest https://raw.githubusercontent.com/marlonbraga/sticky-notions/main/scripts/desinstalar.ps1 -OutFile $script -UseBasicParsing
 powershell -ExecutionPolicy Bypass -File $script
 ```
 
@@ -44,8 +49,8 @@ Suas notas são mantidas. Para apagá-las também, acrescente `-ApagarNotas` ao 
 Só para quem quer compilar o próprio executável. Requer o [Git](https://git-scm.com/download/win) e o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
-git clone https://github.com/marlonbraga/pontilhado.git
-cd pontilhado
+git clone https://github.com/marlonbraga/sticky-notions.git
+cd sticky-notions
 powershell -ExecutionPolicy Bypass -File .\scripts\publicar.ps1
 powershell -ExecutionPolicy Bypass -File .\scripts\instalar.ps1
 ```
@@ -80,31 +85,31 @@ A lista completa está em [F05](.specs/features/F05-escrita-notion/spec.md) e [F
 
 ### Onde ficam as notas
 
-Em `%APPDATA%\Pontilhado\notas`, um arquivo JSON por post-it. Para fazer backup, copie essa pasta.
-Para usar outra pasta, defina a variável de ambiente `PONTILHADO_DADOS`.
+Em `%APPDATA%\StickyNotions\notas`, um arquivo JSON por post-it. Para fazer backup, copie essa pasta.
+Para usar outra pasta, defina a variável de ambiente `STICKYNOTIONS_DADOS`. A `PONTILHADO_DADOS`, da versão 1.0.0, continua aceita.
 
 ## Organização do projeto
 
 ```
 .specs/
-  features/           O que o app faz: um spec.md por funcionalidade, com critérios numerados
-  STATE.md            Decisões de arquitetura e os motivos
+  features/              O que o app faz: um spec.md por funcionalidade, com critérios numerados
+  STATE.md               Decisões de arquitetura e os motivos
 docs/
-  arquitetura.md      Como foi construído e por quê
+  arquitetura.md         Como foi construído e por quê
 src/
-  Pontilhado.Domain/          Regras puras, sem dependências
-    Documents/                  Blocos, texto formatado, numeração
-    Editing/                    Comandos de edição, atalhos do Notion, menu "/", desfazer
-    Markdown/                   Leitura e escrita de Markdown (copiar e colar)
-    Notes/                      Post-it, tag, cor, posição
-  Pontilhado.Application/     Casos de uso, filtros e salvamento automático
-  Pontilhado.Infrastructure/  Arquivos JSON
-  Pontilhado.Desktop/         Interface WPF
-    Editor/                     Liga o teclado e a tela às regras do domínio
-    Notes/  Manager/            Janela do post-it e gerenciador
-    Shell/                      Bandeja, instância única, integração com o Windows
-tests/                Um projeto de testes para cada projeto de src/
-scripts/              Publicar, instalar e desinstalar
+  StickyNotions.Domain/          Regras puras, sem dependências
+    Documents/                     Blocos, texto formatado, numeração
+    Editing/                       Comandos de edição, atalhos do Notion, menu "/", desfazer
+    Markdown/                      Leitura e escrita de Markdown (copiar e colar)
+    Notes/                         Post-it, tag, cor, posição
+  StickyNotions.Application/     Casos de uso, filtros e salvamento automático
+  StickyNotions.Infrastructure/  Arquivos JSON
+  StickyNotions.Desktop/         Interface WPF
+    Editor/                        Liga o teclado e a tela às regras do domínio
+    Notes/  Manager/               Janela do post-it e gerenciador
+    Shell/                         Bandeja, instância única, integração com o Windows
+tests/                   Um projeto de testes para cada projeto de src/
+scripts/                 Publicar, instalar e desinstalar
 ```
 
 As dependências apontam para dentro: `Desktop → Infrastructure → Application → Domain`.
@@ -116,12 +121,12 @@ Os motivos estão em [STATE.md](.specs/STATE.md).
 ```powershell
 dotnet build                               # avisos são tratados como erros
 dotnet test                                # todos os testes (os da interface exigem Windows)
-dotnet run --project src/Pontilhado.Desktop
+dotnet run --project src/StickyNotions.Desktop
 dotnet format                              # padroniza o estilo
 ```
 
 No Linux e no macOS a solução compila, e os testes de `Domain`, `Application` e `Infrastructure` rodam com
-`dotnet test --project tests/Pontilhado.Domain.Tests`.
+`dotnet test --project tests/StickyNotions.Domain.Tests`.
 
 **Fluxo de mudança:** ajuste a especificação, escreva o teste citando o critério (`// F05-12`) e só então o código.
 Cada push roda formatação, compilação, testes e uma instalação de verdade em Windows ([ci.yml](.github/workflows/ci.yml)).
