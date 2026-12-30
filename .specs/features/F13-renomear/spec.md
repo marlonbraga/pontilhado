@@ -68,7 +68,7 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 - Q11 trocar o nome nas especificações F01 a F12, mantendo IDs, citações, a v1.0.0 e "pontilhado" como descrição do papel?: "OK" - criteria F13-03, F13-04
 - Q12 desenvolver a F13 antes da F12?: "OK" - criteria F13-04; ordem a registrar no `tasks.md`
 - Q13 "Must never" a) perder notas, b) remover o antigo antes do novo, c) o README sugerir vínculo com a Notion: "a) ok. b) ok. c) pode sugerir integração" - criteria F13-06, F13-15, F13-22; o item c saiu da lista, e o aviso pedido no card continua
-- Q14 se as duas pastas têm notas, não mover, manter as duas e avisar onde estão as antigas?: "Sim." - criteria F13-09
+- Q14 se as duas pastas têm notas, não mover, manter as duas e avisar onde estão as antigas?: "Sim.", substituída em 2026-12-30 por "mova tudo." - criteria F13-05, F13-09
 - Q15 o novo app assume "Iniciar com o Windows" de quem usa sem instalar?: "Sim." - criteria F13-23
 
 ## User Stories
@@ -92,11 +92,11 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 
 **Acceptance Criteria**:
 
-1. **F13-05** WHEN o app abre, há dados em `%APPDATA%\Pontilhado` e não há notas em `%APPDATA%\StickyNotions` THEN o app SHALL mover todos os arquivos para `%APPDATA%\StickyNotions` antes de mostrar os post-its.
+1. **F13-05** WHEN o app abre e há dados em `%APPDATA%\Pontilhado` THEN o app SHALL mover todos os arquivos para `%APPDATA%\StickyNotions` antes de mostrar os post-its.
 2. **F13-06** WHEN todos os arquivos movidos estão na pasta nova com conteúdo idêntico ao original THEN o app SHALL apagar a pasta antiga, e SHALL NOT apagar nenhum original antes disso.
 3. **F13-07** IF a migração falha THEN o app SHALL avisar o motivo e encerrar sem mostrar uma lista vazia, com todas as notas preservadas.
 4. **F13-08** IF a migração anterior falhou ou foi interrompida THEN o app SHALL concluí-la na próxima abertura, sem notas faltando nem duplicadas.
-5. **F13-09** IF as duas pastas têm notas e não há migração interrompida THEN o app SHALL manter as duas intactas, abrir com as notas da pasta nova e avisar onde estão as antigas.
+5. **F13-09** IF as duas pastas têm notas THEN o app SHALL juntar todas na pasta nova; IF um mesmo arquivo existe nas duas com conteúdo diferente THEN o app SHALL manter as duas versões como post-its separados, sem sobrescrever nenhuma.
 6. **F13-10** IF o Pontilhado está aberto quando há notas a migrar THEN o app SHALL pedir ao usuário que o feche e SHALL NOT mover nenhum arquivo enquanto ele estiver aberto.
 7. **F13-11** WHERE `STICKYNOTIONS_DADOS` está definida o app SHALL usar essa pasta, mesmo que `PONTILHADO_DADOS` também esteja definida.
 8. **F13-12** WHERE só `PONTILHADO_DADOS` está definida o app SHALL usar essa pasta.
