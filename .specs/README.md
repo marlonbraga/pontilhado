@@ -1,12 +1,15 @@
 # Especificações do Pontilhado
 
-Este diretório descreve **o que** o aplicativo faz. Foi escrito antes do código e é a referência para aceitar ou recusar uma mudança.
-O **como** está em [`../arquitetura.md`](../arquitetura.md).
+Este diretório descreve **o que** o aplicativo faz e é a referência para aceitar ou recusar uma mudança. Segue o formato da skill `tlc-spec-driven`.
+O **como** está em [`../docs/arquitetura.md`](../docs/arquitetura.md).
 
 ## Como ler
 
-- Cada funcionalidade tem um arquivo próprio (`F01`, `F02`, …).
-- Cada critério de aceite tem um identificador estável, como `F05-12`. Testes, commits e issues podem citá-lo.
+- Cada funcionalidade tem uma pasta própria: `features/FNN-nome/spec.md`.
+- Cada critério de aceite começa com um identificador estável, como `F05-12`, e usa a notação EARS (`WHEN`, `WHILE`, `WHERE`, `IF … THEN`, `SHALL`). Testes, commits e issues citam o ID.
+- IDs nunca são renumerados nem reaproveitados. A próxima funcionalidade é a `F12`.
+- Os títulos das seções ficam em inglês porque o validador da skill os exige; o conteúdo é em português.
+- Antes de pedir aprovação: `python3 <pasta-da-skill>/scripts/validate_spec.py FNN-nome --root .`
 - Para mudar um comportamento: altere primeiro a especificação, depois o teste, depois o código.
 
 ## Visão do produto
@@ -18,17 +21,17 @@ que responde aos mesmos atalhos de formatação do Notion. O aplicativo é local
 
 | Id | Funcionalidade | Origem |
 |---|---|---|
-| [F01](F01-ciclo-de-vida.md) | Criar, editar, esconder e excluir post-its | Pedido |
-| [F02](F02-janela.md) | Janela flutuante: arrastar, redimensionar, manter no topo | Pedido (redimensionar e topo são complementos) |
-| [F03](F03-aparencia.md) | Fundo pontilhado e cores | Pedido |
-| [F04](F04-tags.md) | Tags | Pedido |
-| [F05](F05-escrita-notion.md) | Escrita no estilo Notion: blocos, Markdown e setas | Pedido |
-| [F06](F06-teclado-e-menu-barra.md) | Atalhos de teclado e menu `/` | Pedido |
-| [F07](F07-menu-de-formatacao.md) | Menu de formatação no botão direito | Pedido |
-| [F08](F08-gerenciador.md) | Tela para gerenciar todos os post-its | Pedido |
-| [F09](F09-persistencia.md) | Persistência local em arquivos | Pedido |
-| [F10](F10-bandeja.md) | Ícone na bandeja e instância única | Complemento: sem ele não há como reabrir post-its escondidos |
-| [F11](F11-instalacao.md) | Instalação e distribuição | Pedido |
+| [F01](features/F01-ciclo-de-vida/spec.md) | Criar, editar, esconder e excluir post-its | Pedido |
+| [F02](features/F02-janela/spec.md) | Janela flutuante: arrastar, redimensionar, manter no topo | Pedido (redimensionar e topo são complementos) |
+| [F03](features/F03-aparencia/spec.md) | Fundo pontilhado e cores | Pedido |
+| [F04](features/F04-tags/spec.md) | Tags | Pedido |
+| [F05](features/F05-escrita-notion/spec.md) | Escrita no estilo Notion: blocos, Markdown e setas | Pedido |
+| [F06](features/F06-teclado-e-menu-barra/spec.md) | Atalhos de teclado e menu `/` | Pedido |
+| [F07](features/F07-menu-de-formatacao/spec.md) | Menu de formatação no botão direito | Pedido |
+| [F08](features/F08-gerenciador/spec.md) | Tela para gerenciar todos os post-its | Pedido |
+| [F09](features/F09-persistencia/spec.md) | Persistência local em arquivos | Pedido |
+| [F10](features/F10-bandeja/spec.md) | Ícone na bandeja e instância única | Complemento: sem ele não há como reabrir post-its escondidos |
+| [F11](features/F11-instalacao/spec.md) | Instalação e distribuição | Pedido |
 
 ## Acompanhamento
 

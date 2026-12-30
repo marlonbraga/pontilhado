@@ -10,7 +10,7 @@ App Windows. Quadro no GitHub Projects. Marlon é o tech lead e PO, e aprova as 
 - Development → Testing → Done não exigem aprovação: cumpridas as condições da etapa, mova o card e siga.
 - Se travar, marque o card (Waiting, Blocked ou Impediment) e diga o que falta.
 - A skill base é `tlc-spec-driven`. Onde os caminhos da skill divergirem dos deste arquivo, valem os deste arquivo.
-- Especificações ficam em `docs/especificacoes/` (leia o `README.md` de lá) e a arquitetura e os ADRs em `docs/arquitetura.md`. `design.md` e `tasks.md` ficam em `.specs/features/<feature>/`. Tudo é versionado.
+- Especificações seguem o formato da skill, em `.specs/features/FNN-nome/` (`spec.md`, `design.md`, `tasks.md`). Leia `.specs/README.md`. A arquitetura e os ADRs ficam em `docs/arquitetura.md`. Tudo é versionado.
 - Para mudar um comportamento: altere primeiro a especificação, depois o teste, depois o código.
 - Na `main` só se entra por PR, com o check `Compilar e testar` aprovado.
 - Nenhuma fase do tlc pode ser pulada por a feature parecer pequena.
@@ -32,7 +32,7 @@ Skill: `tlc-spec-driven`, fase Specify.
 - Escreva os critérios de aceite: comportamento observável, cada um com um ID, sem dizer como implementar.
 - Não proponha arquitetura nem escreva código.
 
-Entrega: a especificação em `docs/especificacoes/FNN-nome.md`, no padrão das existentes, com critérios `FNN-NN` estáveis, e a linha correspondente no `README.md` de lá. Ela substitui o `spec.md` do tlc: não crie uma segunda cópia.
+Entrega: `.specs/features/FNN-nome/spec.md`, no modelo da skill, com critérios `FNN-NN` em EARS, validado pelo `validate_spec.py`, e a linha correspondente em `.specs/README.md`. A linha `**Approved**` só é escrita com as palavras de Marlon.
 
 ## Refinement
 
@@ -48,7 +48,7 @@ Discuta as alternativas com Marlon antes de decidir. O `design.md` deve conter:
 
 Defina os testes que garantem cada critério de aceite (ID do critério, tipo de teste, cenário) e registre no `tasks.md`. Defina também os testes de arquitetura, a partir dos existentes em `tests/Pontilhado.Infrastructure.Tests/ArchitectureTests.cs`.
 
-Se um critério precisar mudar ou surgir um novo, atualize a especificação em `docs/especificacoes/` e peça a aprovação de Marlon.
+Se um critério precisar mudar ou surgir um novo, atualize o `spec.md` e peça a aprovação de Marlon.
 
 Apoio:
 

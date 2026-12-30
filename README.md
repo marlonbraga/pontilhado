@@ -72,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\instalar.ps1
 | `---` | Divisor | | `Ctrl+D` | Duplica o bloco |
 | `**a**` `*a*` `` `a` `` `~a~` | Estilos | | `/` | Menu de blocos |
 
-A lista completa está em [F05](docs/especificacoes/F05-escrita-notion.md) e [F06](docs/especificacoes/F06-teclado-e-menu-barra.md).
+A lista completa está em [F05](.specs/features/F05-escrita-notion/spec.md) e [F06](.specs/features/F06-teclado-e-menu-barra/spec.md).
 
 ### Gerenciador
 
@@ -86,8 +86,9 @@ Para usar outra pasta, defina a variável de ambiente `PONTILHADO_DADOS`.
 ## Organização do projeto
 
 ```
+.specs/
+  features/           O que o app faz: um spec.md por funcionalidade, com critérios numerados
 docs/
-  especificacoes/     O que o app faz: uma especificação por funcionalidade, com critérios numerados
   arquitetura.md      Como foi construído e por quê
 src/
   Pontilhado.Domain/          Regras puras, sem dependências
