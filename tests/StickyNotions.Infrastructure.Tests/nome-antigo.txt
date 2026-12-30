@@ -2,3 +2,6 @@
 .specs/README.md	2	Descrição do papel
 .specs/features/F03-aparencia/spec.md	3	Descrição do papel
 README.md	1	Descrição do papel
+src/StickyNotions.Infrastructure/LegacyNames.cs	2	Nomes da v1.0.0 usados na migração
+tests/StickyNotions.Infrastructure.Tests/DataDirectoryTests.cs	4	Testes da migração
+tests/StickyNotions.Infrastructure.Tests/LegacyDataMigrationTests.cs	2	Testes da migração

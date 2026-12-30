@@ -12,6 +12,7 @@ namespace StickyNotions.Desktop;
 public sealed partial class App : System.Windows.Application, IShell, IDisposable
 {
     private readonly SingleInstance _instance = new("StickyNotions");
+    private readonly DataLocations _data = DataDirectory.Current;
     private AutoSaver? _saver;
     private NoteBoard? _board;
     private NoteWindows? _windows;
@@ -64,7 +65,7 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
         }
 
         DispatcherUnhandledException += OnUnhandledException;
-        var store = new JsonNoteStore(DataDirectory.Notes);
+        var store = new JsonNoteStore(_data.Notes);
         _saver = new AutoSaver(store, TimeProvider.System);
         _board = new NoteBoard(store, _saver, TimeProvider.System);
         _windows = new NoteWindows(_board, this);
@@ -72,6 +73,11 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
         IReadOnlyList<string> warnings;
         try
         {
+            if (_data.LegacyRoot is { } legacyRoot)
+            {
+                new LegacyDataMigration(legacyRoot, _data.Root).Run();
+            }
+
             warnings = _board.Load();
         }
         catch (NoteStoreException exception)
@@ -139,7 +145,7 @@ public sealed partial class App : System.Windows.Application, IShell, IDisposabl
     {
         // Um defeito em uma ação não deve derrubar o aplicativo com textos ainda não gravados.
         var isSaved = _saver?.Flush() ?? true;
-        var log = Path.Combine(DataDirectory.Root, "erros.log");
+        var log = Path.Combine(_data.Root, "erros.log");
         try
         {
             File.AppendAllText(log, $"{DateTimeOffset.Now:O} {e.Exception}\n\n");
