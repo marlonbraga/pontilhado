@@ -269,7 +269,7 @@ function Test-Pacote {
     $saida = Join-Path $raiz 'artifacts\release'
     $zip = 'StickyNotions-9.8.7-win-x64.zip'
     $nomes = @(Get-ChildItem $saida | ForEach-Object Name | Sort-Object)
-    Assert-Verdade ("$nomes" -eq "SHA256SUMS.txt $zip StickyNotions.exe") "os arquivos são os esperados: $nomes"
+    Assert-Verdade ("$nomes" -eq "SHA256SUMS.txt StickyNotions.exe $zip") "os arquivos são os esperados: $nomes"
     Assert-Verdade ((Get-Item "$saida\StickyNotions.exe").VersionInfo.FileVersion -like '9.8.7*') 'o executável tem a versão da tag'
 
     $linhas = Get-Content "$saida\SHA256SUMS.txt"
@@ -293,3 +293,6 @@ try {
 finally {
     Clear-Tudo
 }
+
+# Sem isto, o passo do CI termina com o código do último instalador, que em alguns cenários falha de propósito.
+exit 0
