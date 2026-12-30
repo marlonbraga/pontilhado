@@ -6,3 +6,6 @@ src/StickyNotions.Infrastructure/LegacyNames.cs	2	Nomes da v1.0.0 usados na migr
 tests/StickyNotions.Infrastructure.Tests/DataDirectoryTests.cs	4	Testes da migração
 tests/StickyNotions.Infrastructure.Tests/LegacyDataMigrationTests.cs	5	Testes da migração
 tests/StickyNotions.Desktop.Tests/LegacyTakeoverTests.cs	14	Testes da migração
+scripts/instalar.ps1	11	Troca da v1.0.0 instalada
+tests/instalacao.ps1	16	Teste da troca da v1.0.0
+.github/workflows/ci.yml	2	Nomes dos passos que testam a troca

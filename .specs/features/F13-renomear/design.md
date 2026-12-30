@@ -237,7 +237,7 @@ A troca é feita com `git mv`, em um commit sem mudança de comportamento além 
 - **Regra**: recusa rodar se `GITHUB_ACTIONS` não for `true`, porque mexe na instalação e nas notas reais.
 - **Instalação com download (F13-19)**: aceita só dois resultados: código 0 com o app aberto e respondendo, se o `SHA256SUMS.txt` da última release lista `StickyNotions.exe`; ou código 3 com nada alterado, se não lista. Enquanto o repositório tem o nome antigo, o cenário passa `-Origem` com `$env:GITHUB_REPOSITORY`; depois de renomeado, usa o endereço padrão, como no README.
 - **Caso fixo de F13-18**: `-Origem` na v1.0.0 deve sempre dar código 3.
-- **v1.0.0**: baixada de `releases/download/v1.0.0/Pontilhado.exe` no endereço antigo, que funciona antes e depois de renomear o repositório, e conferida com o SHA-256 `e16babb20791a4f733d7305ea5827e5fab5376baf85e49c9cb1f23262eb2bdc8`.
+- **v1.0.0**: o zip oficial, com o programa e o instalador originais, baixado de `releases/download/v1.0.0/` no endereço antigo, que funciona antes e depois de renomear o repositório, e conferido com o SHA-256 `3e697848614bec46fc287ea3bf1c8426da842ac59a445a70c957aba1f10412ae`.
 
 ## Renomear o repositório e o Project
 
