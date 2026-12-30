@@ -1,6 +1,8 @@
 # Rastreabilidade entre critérios e testes Specification
 
-**Approved**: 2026-12-30 - user: "Aprovo"
+**Approved**: 2026-12-30 - user: "Eu aprovo"
+
+> Primeira aprovação em 2026-12-30 ("Aprovo"). Reaprovada com as mudanças de Q15, Q17 e Q18.
 
 > Card [#4](https://github.com/marlonbraga/sticky-notions/issues/4).
 
@@ -15,8 +17,8 @@ Sem isso, um comportamento especificado pode quebrar sem que o CI perceba, e nad
 
 ## Goals
 
-- [ ] Todos os critérios de F01 a F12 têm teste automatizado, roteiro manual justificado ou bloqueio com card aberto.
-- [ ] Os 90 critérios já citados foram conferidos, um a um, contra o teste que os cita.
+- [ ] Todos os critérios de F01 a F13 têm teste automatizado, roteiro manual justificado ou bloqueio com card aberto.
+- [ ] Os 90 critérios de F01 a F11 já citados e os da F13 foram conferidos, um a um, contra o teste que os cita.
 - [ ] O CI recusa critério sem verificação e citação de ID inexistente.
 
 ## Out of Scope
@@ -67,6 +69,10 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 - Q12 a prova precisa executar a ação descrita no critério?: "OK" - criteria F12-11
 - Q13 "Must never" N1, N2 e N3: "a)OK, b)OK, c)OK" - criteria F12-01, F12-07, F12-09
 - Q14 conferir só os 42 ou também os 90 já citados?: "confira também se os testes realmente provam o que o critério diz" - criteria F12-06
+- Q15 F12-04 vale só para o PR que marca um critério como manual ou altera essa marca? (mudança posterior à aprovação): "OK" - criteria F12-04
+- Q16 desenvolver a F13 antes da F12?: "f13 antes da F12 ->. ok" - Assumptions: nenhuma; é a ordem dos cards, registrada em design.md
+- Q17 a F12 confere também os critérios da F13? (mudança posterior à aprovação): "ok" - criteria F12-05, F12-06
+- Q18 um passo do `release.yml` vale como prova de F11-04, mostrado à parte no relatório? (mudança posterior à aprovação): "Sim, um passo do release.yml pode valer como prova desse critério." - criteria F12-01, F12-08
 
 ## User Stories
 
@@ -76,11 +82,11 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 
 **Acceptance Criteria**:
 
-1. **F12-01** IF um critério de `.specs/features/` não é citado por um teste nem por um passo do CI e não tem marca de roteiro manual nem de bloqueio THEN o CI SHALL falhar e listar o ID.
+1. **F12-01** IF um critério de `.specs/features/` não é citado por um teste nem por um passo do `ci.yml` ou do `release.yml` e não tem marca de roteiro manual nem de bloqueio THEN o CI SHALL falhar e listar o ID.
 2. **F12-02** IF um teste, um passo do CI ou uma marca cita um ID que não existe em nenhuma especificação THEN o CI SHALL falhar e mostrar o ID e o arquivo.
 3. **F12-03** WHERE um critério é verificado por roteiro manual o CI SHALL aceitá-lo somente se a marca "manual" e o motivo de não ser automatizado estiverem registrados no repositório.
 4. **F12-10** WHERE um critério está bloqueado o CI SHALL aceitá-lo somente se a marca tiver o número do card do defeito.
-5. **F12-08** WHEN a verificação termina THEN o CI SHALL mostrar quantos critérios são automatizados, manuais e bloqueados, com o ID e o motivo de cada manual e o ID e o card de cada bloqueado.
+5. **F12-08** WHEN a verificação termina THEN o CI SHALL mostrar quantos critérios são automatizados, manuais e bloqueados, com o ID e o motivo de cada manual, o ID e o card de cada bloqueado e, à parte, o ID dos critérios provados somente na Release.
 
 **Independent Test**: retirar a citação de um critério e citar um ID inexistente; o CI falha nos dois casos e mostra os IDs.
 
@@ -90,14 +96,14 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 
 **Acceptance Criteria**:
 
-1. **F12-05** WHERE um critério de F01 a F11 não tem prova e pode ser automatizado o repositório SHALL conter um teste ou passo do CI que cite o ID e prove o critério.
-2. **F12-06** IF um teste ou passo do CI cita um critério de F01 a F11 e não prova o que ele diz THEN ele SHALL ser completado ou substituído até prová-lo.
+1. **F12-05** WHERE um critério de F01 a F11 ou F13 não tem prova e pode ser automatizado o repositório SHALL conter um teste ou passo do CI que cite o ID e prove o critério.
+2. **F12-06** IF um teste ou passo do CI cita um critério de F01 a F11 ou F13 e não prova o que ele diz THEN ele SHALL ser completado ou substituído até prová-lo.
 3. **F12-11** O teste ou passo do CI que cita um critério SHALL executar a ação descrita nele, quando houver uma, e conferir o resultado descrito.
-4. **F12-04** WHERE um critério é verificado por roteiro manual o PR SHALL conter o passo a passo e o resultado esperado, com o ID do critério.
+4. **F12-04** WHEN um PR marca um critério como manual ou altera essa marca THEN o PR SHALL conter o passo a passo e o resultado esperado, com o ID do critério.
 5. **F12-07** IF um teste revela um defeito no app THEN o critério SHALL ser marcado como bloqueado com o número do card do defeito, e o teste SHALL NOT ser removido nem enfraquecido para passar.
 6. **F12-09** WHILE os testes automatizados rodam eles SHALL NOT ler nem alterar as notas reais do usuário.
 
-**Independent Test**: relatório no PR com os 132 critérios de F01 a F11, cada um com o teste, o roteiro ou o card do defeito.
+**Independent Test**: relatório no PR com os 132 critérios de F01 a F11 e os da F13, cada um com o teste, o roteiro ou o card do defeito.
 
 ## Sources
 

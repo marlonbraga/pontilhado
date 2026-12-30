@@ -34,3 +34,5 @@ As decisões de arquitetura ficam em [`.specs/STATE.md`](../.specs/STATE.md), no
 - AD-002: O modelo é a fonte da verdade do editor, não o `RichTextBox`
 - AD-003: Lista plana de blocos com recuo
 - AD-004: Um arquivo JSON por post-it
+- AD-005: Todo critério tem verificação declarada
+- AD-006: App completo testado só no CI

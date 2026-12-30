@@ -34,6 +34,22 @@
 - **Date**: 2026-12-29
 - **Status**: active
 
+### AD-005
+- **Decision**: Todo critério de aceite tem verificação declarada: o ID no nome de um teste ou de um passo do CI, ou uma linha em `.specs/VERIFICACAO.md` (manual, com motivo; bloqueado, com card). `StickyNotions.Traceability.Tests` faz o CI falhar quando isso não acontece.
+- **Reason**: 42 dos 132 critérios não eram citados e nada impedia que surgissem outros. O nome do teste aparece no resultado, ao contrário de um comentário.
+- **Trade-off**: Nomes de teste mais longos e uma tabela a manter. O teste de um critério bloqueado continua rodando e deve falhar (`KnownDefect`), em vez de ser ignorado.
+- **Scope**: Todas as especificações, testes e workflows
+- **Date**: 2026-12-30
+- **Status**: active
+
+### AD-006
+- **Decision**: A integração com o Windows é testada por peças em qualquer máquina; o aplicativo completo só é testado no CI.
+- **Reason**: O nome da instância única e a chave de início automático são por usuário. Na máquina de quem desenvolve, um teste do app completo mexeria no Sticky Notions em uso.
+- **Trade-off**: Uma falha do app completo só aparece depois do push. Algumas classes recebem de fora o que antes era fixo.
+- **Scope**: `StickyNotions.Desktop`, `tests/` e `.github/workflows/`
+- **Date**: 2026-12-30
+- **Status**: active
+
 ### AD-007
 - **Decision**: Dados deixados por uma versão anterior são migrados por cópia: copiar tudo para uma pasta de preparação, conferir byte a byte, renomear a pasta antiga em uma só operação, entregar os arquivos no destino e só então apagar a antiga. O estado da migração é o próprio disco, sem arquivo de controle.
 - **Reason**: Uma interrupção em qualquer ponto precisa ser retomada sem perder nem duplicar notas. Renomear a pasta direto não serve quando as duas pastas têm notas.
@@ -52,7 +68,7 @@
 
 ## Testing
 
-> De `docs/agentes/`, `.github/workflows/ci.yml`, `tests/Directory.Build.props` e dos testes existentes. Confirmado por Marlon em 2026-12-30, com o `tasks.md` da F13.
+> De `docs/agentes/`, `.github/workflows/ci.yml`, `tests/Directory.Build.props` e dos testes existentes. Confirmado por Marlon em 2026-12-30, com os `tasks.md` da F12 e da F13.
 
 | Code layer | Test type | Depth | Location | Command |
 | --- | --- | --- | --- | --- |
@@ -60,6 +76,6 @@
 | Application | unidade, com armazenamento falso e relógio controlado | cada critério e as falhas | `tests/StickyNotions.Application.Tests` | `dotnet test --project tests/StickyNotions.Application.Tests` |
 | Infrastructure | integração com pasta temporária | leitura, gravação, falha e arquivo inválido | `tests/StickyNotions.Infrastructure.Tests` | `dotnet test --project tests/StickyNotions.Infrastructure.Tests` |
 | Desktop | integração com controles e janelas reais | a ação do usuário e o resultado visível | `tests/StickyNotions.Desktop.Tests` | `dotnet test --project tests/StickyNotions.Desktop.Tests` |
-| Executável, scripts e instalação | sistema, só no CI | um cenário por critério | `tests/instalacao.ps1` e `.github/workflows/` | check `Compilar e testar` |
+| Executável, scripts e instalação | sistema, só no CI | um cenário por critério | `tests/instalacao.ps1`, `tests/app-completo.ps1` (F12) e `.github/workflows/` | check `Compilar e testar` |
 
-O nome do teste ou do passo do CI começa com o ID do critério. A solução inteira: `dotnet test --configuration Release`.
+O nome do teste ou do passo do CI começa com o ID do critério (AD-005). A solução inteira: `dotnet test --configuration Release`.

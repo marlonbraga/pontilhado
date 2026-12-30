@@ -10,3 +10,5 @@ tests/instalacao.ps1	18	Teste da troca da v1.0.0
 .github/workflows/ci.yml	3	Nomes dos passos que testam a troca
 README.md	4	Descrição do papel e passagem da v1.0.0
 .specs/README.md	2	Descrição do papel
+.specs/features/F12-rastreabilidade/design.md	1	Ordem em relação à troca de nome
+.specs/features/F12-rastreabilidade/review.md	8	Revisão feita antes da troca de nome
