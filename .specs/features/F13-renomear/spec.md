@@ -1,6 +1,6 @@
 # Renomear para Sticky Notions Specification
 
-**Approved**: 2026-12-30 - user: "Sim."
+**Approved**: 2026-12-30 - user: "sim, aceito as três recomendações e aprovo tudo"
 
 > Card [#3](https://github.com/marlonbraga/pontilhado/issues/3).
 
@@ -70,6 +70,9 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 - Q13 "Must never" a) perder notas, b) remover o antigo antes do novo, c) o README sugerir vínculo com a Notion: "a) ok. b) ok. c) pode sugerir integração" - criteria F13-06, F13-15, F13-22; o item c saiu da lista, e o aviso pedido no card continua
 - Q14 se as duas pastas têm notas, não mover, manter as duas e avisar onde estão as antigas?: "Sim.", substituída em 2026-12-30 por "mova tudo." - criteria F13-05, F13-09
 - Q15 o novo app assume "Iniciar com o Windows" de quem usa sem instalar?: "Sim." - criteria F13-23
+- Q16 abrir o Pontilhado com o Sticky Notions aberto mostra o gerenciador do Sticky Notions (critério novo)?: "D3) A." - criteria F13-25
+- Q17 com os dois apps na mesma pasta de notas, pedir para fechar o Pontilhado antes de abrir?: "sim, aceito as três recomendações e aprovo tudo" - criteria F13-26
+- Q18 o novo desinstalador remove também o Pontilhado instalado e mantém as notas?: "sim, aceito as três recomendações e aprovo tudo" - criteria F13-27
 
 ## User Stories
 
@@ -101,6 +104,8 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 7. **F13-11** WHERE `STICKYNOTIONS_DADOS` está definida o app SHALL usar essa pasta, mesmo que `PONTILHADO_DADOS` também esteja definida.
 8. **F13-12** WHERE só `PONTILHADO_DADOS` está definida o app SHALL usar essa pasta.
 9. **F13-13** WHERE uma das duas variáveis está definida o app SHALL NOT migrar nem apagar `%APPDATA%\Pontilhado`.
+10. **F13-25** WHEN o usuário abre o Pontilhado e o Sticky Notions já está aberto THEN o Sticky Notions SHALL mostrar o gerenciador, e o Pontilhado SHALL encerrar sem criar arquivos.
+11. **F13-26** IF o Pontilhado está aberto e os dois apps usam a mesma pasta de notas THEN o app SHALL pedir ao usuário que o feche e SHALL NOT abrir as notas enquanto ele estiver aberto.
 
 **Independent Test**: abrir o app com notas só na pasta antiga; todas aparecem e a pasta antiga some. Repetir com uma falha no meio; nenhuma nota se perde.
 
@@ -115,6 +120,7 @@ Proposto pelo agente e confirmado por Marlon (Q13).
 3. **F13-16** WHERE o Pontilhado iniciava com o Windows a instalação SHALL deixar o Sticky Notions iniciando com o Windows e remover a inicialização antiga.
 4. **F13-23** WHEN o app é aberto sem instalação e existe a inicialização do Pontilhado THEN o app SHALL substituí-la pela sua.
 5. **F13-17** WHEN o usuário roda `scripts/desinstalar.ps1 -ApagarNotas` THEN o script SHALL apagar as notas de `%APPDATA%\StickyNotions` e de `%APPDATA%\Pontilhado`.
+6. **F13-27** WHEN o usuário roda `scripts/desinstalar.ps1` e o Pontilhado está instalado THEN o script SHALL remover também o programa, o atalho e a inicialização dele.
 
 **Independent Test**: no CI, instalar a v1.0.0, rodar o novo instalador e conferir programa, atalho, inicialização e notas.
 

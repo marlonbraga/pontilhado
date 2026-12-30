@@ -53,7 +53,7 @@ Os testes citam o critério que cobrem (procure por `F05-12`, por exemplo).
 | F10 | Pronto | Não | Menu da bandeja; iniciar com o Windows |
 | F11 | Pronto | O CI instala, abre e remove o app | Aviso do SmartScreen |
 | F12 | Especificação aprovada | | |
-| F13 | Especificação aprovada | | |
+| F13 | Design e tarefas aprovados | | |
 
 ## Fora do escopo
 
