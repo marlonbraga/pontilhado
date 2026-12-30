@@ -21,7 +21,7 @@
   Where: `scripts/instalar.ps1`, `tests/instalacao.ps1`, `.github/workflows/ci.yml`
 - [x] **S6** Remoção, release e README - F13-17, F13-21, F13-22, F13-24, F13-27
   Where: `scripts/desinstalar.ps1`, `scripts/empacotar.ps1`, `.github/workflows/`, `README.md`
-- [ ] **S7** Repositório e Project renomeados, com autorização de Marlon na hora - F13-20
+- [x] **S7** Repositório e Project renomeados, com autorização de Marlon na hora - F13-20
   Depois de renomear, o CI roda de novo com o endereço padrão.
 
 ## Plano de testes
