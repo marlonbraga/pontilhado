@@ -123,6 +123,12 @@ function Get-Valor([string] $Chave, [string] $Nome) {
     if ($item) { $item.$Nome }
 }
 
+# Um perfil novo do Windows pode ainda não ter a chave.
+function Set-Valor([string] $Chave, [string] $Nome, $Valor, [string] $Tipo) {
+    if (-not (Test-Path $Chave)) { New-Item -Path $Chave -Force | Out-Null }
+    New-ItemProperty -Path $Chave -Name $Nome -PropertyType $Tipo -Value $Valor -Force | Out-Null
+}
+
 function Test-JanelaAberta([string] $Titulo) {
     Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
     $condicao = New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::NameProperty), $Titulo
@@ -162,11 +168,10 @@ function Test-Inicializacao {
         Clear-Tudo
         Install-Antigo
         if ($caso -ne 'desligada') {
-            New-ItemProperty -Path $iniciar -Name 'Pontilhado' -Value "`"$($antigo.Programa)`" --inicializacao" -Force | Out-Null
+            Set-Valor $iniciar 'Pontilhado' "`"$($antigo.Programa)`" --inicializacao" 'String'
         }
         if ($caso -eq 'desativada') {
-            if (-not (Test-Path $aprovados)) { New-Item -Path $aprovados -Force | Out-Null }
-            New-ItemProperty -Path $aprovados -Name 'Pontilhado' -PropertyType Binary -Value $desativado -Force | Out-Null
+            Set-Valor $aprovados 'Pontilhado' $desativado 'Binary'
         }
 
         $resultado = Invoke-Script $instalador @('-NaoAbrir')
@@ -244,10 +249,10 @@ function Test-Remocao {
     $pastas = $novo.Dados, $antigo.Dados, "$($antigo.Dados).migrado-abc"
 
     Install-Antigo
-    New-ItemProperty -Path $iniciar -Name 'Pontilhado' -Value 'antigo' -Force | Out-Null
+    Set-Valor $iniciar 'Pontilhado' 'antigo' 'String'
     Assert-Verdade ((Invoke-Script $instalador @('-NaoAbrir')).Codigo -eq 0) 'o Sticky Notions foi instalado'
     Install-Antigo # os dois instalados
-    New-ItemProperty -Path $iniciar -Name 'Pontilhado' -Value 'antigo' -Force | Out-Null
+    Set-Valor $iniciar 'Pontilhado' 'antigo' 'String'
     foreach ($pasta in $pastas) {
         New-Item -ItemType Directory -Path "$pasta\notas" -Force | Out-Null
         Set-Content -LiteralPath "$pasta\notas\a.json" -Value 'nota'
