@@ -66,5 +66,5 @@ Proof: `test "$(gh repo view marlonbraga/sticky-notions --json name --jq .name)"
 ## Handoff
 
 **Settled mid-build:** F13-20, renomear o repositório e o Project: "pode renomear o repositório e o Project quando o CI passar" (Marlon, 2026-12-30)
-**Dispatched:** none
+**Dispatched:** Verifier em e63dc1f, 2026-12-30; concluído, PASS
 **Walked:** none

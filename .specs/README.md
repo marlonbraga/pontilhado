@@ -52,8 +52,8 @@ Os testes citam o critério que cobrem (procure por `F05-12`, por exemplo).
 | F09 | Pronto | Sim, exceto o fim da sessão do Windows | Desligar o computador logo depois de digitar |
 | F10 | Pronto | Não | Menu da bandeja; iniciar com o Windows |
 | F11 | Pronto | O CI instala, abre e remove o app | Aviso do SmartScreen |
-| F12 | Projeto aprovado; aguarda a F13 | | |
-| F13 | Em desenvolvimento | | |
+| F12 | Projeto aprovado; aguarda a F13 na `main` | | |
+| F13 | Pronto | Sim; a instalação, só no CI | Trocar a v1.0.0 em uso e reiniciar o computador; instalar pelo README depois da release |
 
 ## Fora do escopo
 
