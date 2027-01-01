@@ -1,0 +1,50 @@
+name: F98-90 o nome do workflow não é um passo
+
+on:
+  push:
+
+jobs:
+  sempre:
+    name: F98-91 o nome do job não é um passo
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          name: F98-92 parâmetro de uma ação
+      - name: F98-01 F98-02 passo comum # F98-93
+        run: |
+          - name: F98-94 texto de um script
+          echo ok
+      - run: echo ok
+        name: "F98-03 nome depois do comando"
+      # - name: F98-95 passo comentado
+      - name: F98-04 tolerado
+        continue-on-error: true
+        run: exit 1
+      - name: F98-96 condicional
+        if: github.ref == 'refs/heads/main'
+        run: echo ok
+      - name: F98-97 tolerância calculada
+        continue-on-error: ${{ matrix.talvez }}
+        run: exit 1
+      - name: F98-98 condicional e tolerado
+        if: false
+        continue-on-error: true
+        run: exit 1
+  as-vezes:
+    runs-on: windows-latest
+    steps:
+    - name: F98-99 job condicional
+      run: echo ok
+    if: false
+  tolerado:
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+    - name: F98-89 job tolerado
+      run: exit 1
+  recuo-menor:
+    runs-on: windows-latest
+    steps:
+    - name: F98-05 passo alinhado com steps
+      run: echo ok

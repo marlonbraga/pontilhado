@@ -9,7 +9,7 @@ Só começa depois que a F13 estiver na `main`. Os caminhos usam os nomes de hoj
 
 ## Slices
 
-- [ ] **S1** Ler critérios, citações e marcas e mostrar o relatório do repositório real - F12-02, F12-03, F12-08, F12-10
+- [x] **S1** Ler critérios, citações e marcas e mostrar o relatório do repositório real - F12-02, F12-03, F12-08, F12-10
   Onde: `tests/StickyNotions.Traceability.Tests/`, `.specs/VERIFICACAO.md`, `StickyNotions.slnx`
   Critério sem verificação aparece no relatório, mas ainda não reprova; isso muda em S6.
 - [ ] **S2** Isolar os testes dos dados reais e manter ativo o teste de um defeito conhecido - F12-07, F12-09

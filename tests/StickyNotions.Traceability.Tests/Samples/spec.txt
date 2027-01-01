@@ -1,0 +1,23 @@
+# Exemplo Specification
+
+Fora da lista: **F98-09** citado em um parágrafo não é critério.
+
+**Acceptance Criteria**:
+
+1. **F98-01** WHEN algo acontece THEN o app SHALL reagir.
+2. O app SHALL fazer algo sem ID.
+3. **F97-01** O app SHALL pertencer a outra pasta.
+
+**Independent Test**: fazer algo.
+
+1. Um item numerado comum.
+
+### Outra história
+
+**Acceptance Criteria** - Outro assunto (com detalhe):
+
+1. **F98-02** O app SHALL ter duas histórias.
+
+## Answers
+
+- **F98-03** O app SHALL estar no lugar errado.

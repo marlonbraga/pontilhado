@@ -1,0 +1,12 @@
+#if WINDOWS
+public class ExemploTests
+{
+    [Fact(
+        DisplayName = "F98-01 em duas linhas",
+        Skip = "depois")]
+    public void Two_lines() { }
+
+    [Fact(DisplayName = "F98-02 card em uma constante")]
+    public void Constant() => KnownDefect.StillFails(Card, () => { });
+}
+#endif
