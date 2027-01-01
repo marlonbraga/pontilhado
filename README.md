@@ -108,7 +108,7 @@ src/
     Editor/                        Liga o teclado e a tela às regras do domínio
     Notes/  Manager/               Janela do post-it e gerenciador
     Shell/                         Bandeja, instância única, integração com o Windows
-tests/                   Um projeto de testes para cada projeto de src/
+tests/                   Um projeto de testes para cada projeto de src/ e um que confere os critérios de aceite
 scripts/                 Publicar, instalar e desinstalar
 ```
 

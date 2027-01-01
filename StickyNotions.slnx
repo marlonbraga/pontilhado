@@ -10,5 +10,6 @@
     <Project Path="tests/StickyNotions.Application.Tests/StickyNotions.Application.Tests.csproj" />
     <Project Path="tests/StickyNotions.Infrastructure.Tests/StickyNotions.Infrastructure.Tests.csproj" />
     <Project Path="tests/StickyNotions.Desktop.Tests/StickyNotions.Desktop.Tests.csproj" />
+    <Project Path="tests/StickyNotions.Traceability.Tests/StickyNotions.Traceability.Tests.csproj" />
   </Folder>
 </Solution>

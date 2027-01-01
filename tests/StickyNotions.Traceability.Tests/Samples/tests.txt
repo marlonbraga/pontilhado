@@ -1,0 +1,36 @@
+namespace Exemplo;
+
+public class ExemploTests
+{
+    [Fact(DisplayName = "F98-01 F98-02 dois critérios")]
+    public void Two() => Assert.Contains("release/*)", "texto com abertura de comentário");
+
+    [Theory(DisplayName = "F98-03 a F98-05 não expande o intervalo")]
+    [InlineData("F98-90")]
+    public void Range(string id) => Assert.NotNull(id);
+
+    [Fact] // F98-91
+    public void Only_a_comment() { }
+
+    // [Fact(DisplayName = "F98-92 comentado")]
+    /*
+    [Fact(DisplayName = "F98-93 em bloco comentado")]
+    */
+    [Fact(DisplayName = "F98-94 ignorado", Skip = "depois")]
+    public void Skipped() { }
+
+    [Fact(DisplayName = "F98-95 condicional", SkipUnless = nameof(Always))]
+    public void Conditional() { }
+
+    [Fact(Explicit = true, DisplayName = "F98-96 só quando pedido")]
+    public void OnDemand() { }
+
+    [Fact(DisplayName = "F98-06 fala de Skip = nada e de ] no nome")]
+    public void Words_in_the_name() { }
+
+    [Fact(DisplayName = "F98-07 defeito conhecido")]
+    public void Defect() => KnownDefect.StillFails(12, () => Assert.True(false));
+
+    [Fact(DisplayName = "F98-08 só fala do defeito")]
+    public void Mention() => Assert.NotEmpty("KnownDefect.StillFails(13, x)"); // KnownDefect.StillFails(14, x)
+}

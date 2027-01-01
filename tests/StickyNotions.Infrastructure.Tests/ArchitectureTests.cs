@@ -26,7 +26,7 @@ public class ArchitectureTests
         var solution = XDocument.Load(Path.Combine(Repository.Root, "StickyNotions.slnx"));
         var desktop = XDocument.Load(Path.Combine(Repository.Root, "src/StickyNotions.Desktop/StickyNotions.Desktop.csproj"));
 
-        Assert.Equal(8, projects.Count);
+        Assert.Equal(9, projects.Count);
         Assert.All(projects, path => Assert.Matches(@"^(src|tests)/(StickyNotions\.[\w.]+)/\2\.csproj$", path));
         Assert.Equal(projects.Order(), solution.Descendants("Project").Select(project => project.Attribute("Path")!.Value).Order());
         Assert.Equal("StickyNotions", desktop.Descendants("AssemblyName").Single().Value);
